@@ -15,7 +15,7 @@ const words = {
     facts: [
       ['Kuliah', ['<b>Telkom University</b>, Bandung', 'S1 Informatika, 2024 sampai sekarang', 'IPK 3,87 dari 4,00']],
       ['Sekolah', ['<b>SMAN 25 Bandung</b>, MIPA, 2021 sampai 2024']],
-      ['Mengajar', ['<b>Asisten laboratorium</b> Struktur Data serta Algoritma dan Pemrograman, 2025 sampai sekarang', '<b>Asisten dosen</b> Kalkulus serta Algoritma dan Pemrograman, 2026 sampai sekarang']],
+      ['Mengajar', ['<b>Asisten praktikum lab</b> Struktur Data serta Algoritma dan Pemrograman, 2026 sampai sekarang', '<b>Asisten dosen</b> Kalkulus serta Algoritma dan Pemrograman, 2026 sampai sekarang']],
       ['Penghargaan', ['<a href="/certificates/best-capstone.webp" target="_blank" rel="noopener"><b>Best Capstone Project</b></a>, Asah oleh Dicoding bersama Accenture, 2026', '<a href="/certificates/caption.webp" target="_blank" rel="noopener"><b>Juara 2</b></a> lomba Kalkulus dan Fisika, CONTENT HMTI, 2024']],
       ['Pengalaman', [
         '<b>Unicost</b><br>Proyek capstone Asah oleh Dicoding bersama Accenture, <span class="year">2025-2026</span><br><i>Aplikasi perkiraan biaya pengadaan. Tim berlima, aku merancang database dan tampilan fitur produk.</i>',
@@ -46,7 +46,7 @@ const words = {
     facts: [
       ['University', ['<b>Telkom University</b>, Bandung', 'Bachelor of Informatics, 2024 to present', 'GPA 3.87 out of 4.00']],
       ['School', ['<b>SMAN 25 Bandung</b>, Mathematics and Natural Sciences, 2021 to 2024']],
-      ['Teaching', ['<b>Laboratory assistant</b> for Data Structures and for Algorithms and Programming, 2025 to present', '<b>Teaching assistant</b> for Calculus and for Algorithms and Programming, 2026 to present']],
+      ['Teaching', ['<b>Lab practicum assistant</b> for Data Structures and for Algorithms and Programming, 2026 to present', '<b>Teaching assistant</b> for Calculus and for Algorithms and Programming, 2026 to present']],
       ['Awards', ['<a href="/certificates/best-capstone.webp" target="_blank" rel="noopener"><b>Best Capstone Project</b></a>, Asah led by Dicoding with Accenture, 2026', '<a href="/certificates/caption.webp" target="_blank" rel="noopener"><b>2nd place</b></a>, Calculus and Physics Competition, CONTENT HMTI, 2024']],
       ['Experience', [
         '<b>Unicost</b><br>Capstone project at Asah, led by Dicoding with Accenture, <span class="year">2025-2026</span><br><i>Estimates procurement costs. In a team of five, I designed the database and the interface of the product feature.</i>',
