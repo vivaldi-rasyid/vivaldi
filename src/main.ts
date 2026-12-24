@@ -45,7 +45,7 @@ function measure() {
   box = { x: W / 2, y: copy.offsetTop, w: copy.offsetWidth / 2, h: copy.offsetHeight / 2 }
   path = ring(W / 2, H * 0.52, W * 0.4, H * 0.42)
   // Tidy view: the headline shrinks to the top, the filters follow it, and the books get the rest.
-  const top = 78, line = title.offsetHeight * 0.55 + 14
+  const top = phone ? 120 : 78, line = title.offsetHeight * 0.55 + 14
   copy.style.setProperty('--up', `${top - (box.y - box.h)}px`)
   copy.style.setProperty('--chips', `${line - chips.offsetTop}px`)
   shelf = { top: top + line + chips.offsetHeight + 18, bottom: H - 76 }
@@ -53,14 +53,14 @@ function measure() {
   wake()
 }
 
-/** Picks the number of columns that lets the books be as large as possible. */
+/** Picks the columns that let the books be as large as possible, and the fewest of those so the last row is full. */
 function arrange(count: number) {
   const room = shelf.bottom - shelf.top
   const options = [1, 2, 3, 4, 5, 6].filter((c) => c <= Math.max(1, count)).map((columns) => {
     const rows = Math.max(1, Math.ceil(count / columns)), wide = Math.min((W - 28) / columns, 290)
     return { columns, rows, wide, fit: Math.min((wide * 0.84) / size, ((room / rows) * 0.86) / height(), 1.25) }
   })
-  return options.reduce((best, option) => (option.fit >= best.fit ? option : best))
+  return options.reduce((best, option) => (option.fit > best.fit ? option : best))
 }
 
 function setGoals() {
@@ -96,7 +96,9 @@ function setGoals() {
       if (phone) [g.x, g.y] = lanes(at, W, size, box.y - box.h - height() * 0.56, box.y + box.h + height() * 0.56)
       else {
         const [x, y] = path.at(at)
-        ;[g.x, g.y] = clear(x, y, size * 0.6, height() * 0.55, box)
+        // A leaning book takes more room than an upright one, and it sways a little.
+        const lean = (Math.abs(book.tilt) * Math.PI) / 180, cos = Math.cos(lean), sin = Math.sin(lean)
+        ;[g.x, g.y] = clear(x, y, (size * cos + height() * sin) / 2 + 16, (height() * cos + size * sin) / 2 + 16, box)
       }
       const depth = 0.6 + book.seed * 0.8
       g.x += dx * -36 * depth

@@ -76,6 +76,21 @@ export const projects: Project[] = [
     shot: { id: 'Tampilan Rangkap', en: 'Rangkap on screen' },
   },
   {
+    id: 'takar', name: 'Takar', trailer: true, cover: '#2a1812', spine: '#b8430f', end: '#f0bf7d', panel: ['#f0bf7d', '#2a1812', '#8a300a', '#b8430f'], tilt: -10,
+    line: { id: 'Kasir dan catatan uang untuk kafe, dengan pembayaran QRIS.', en: 'The till and the books of a cafe, with QRIS payments.' },
+    body: {
+      id: 'Kasir mengetuk menu, pelanggan membayar, dan pemilik melihat sisa uang hari itu. Kabar pembayaran yang palsu ditolak, yang datang berkali-kali dihitung sekali, dan yang tidak pernah datang dicek sendiri ke Midtrans.',
+      en: 'The cashier taps the menu, the customer pays, and the owner sees what is left of the day. A forged payment notice is refused, one that arrives several times counts once, and one that never arrives is looked up at Midtrans.',
+    },
+    aside: {
+      id: 'Takar aplikasi lokal, jadi tidak ada versi online-nya. Pembayarannya uji coba dengan tiruan Midtrans buatanku, dan kafenya karangan.',
+      en: 'Takar is a local app, so there is no online version. Its payments are a test with my own stand-in for Midtrans, and the cafe is made up.',
+    },
+    tech: ['Go', 'htmx', 'PostgreSQL', 'Docker'],
+    code: code('takar'),
+    shot: { id: 'Tampilan kasir Takar', en: 'The till of Takar' },
+  },
+  {
     id: 'myruang', name: 'MyRuang', trailer: true, cover: '#cdd9ec', spine: '#2b3145', end: '#b3262c', panel: ['#cdd9ec', '#2b3145', '#2b3145', '#b3262c'], tilt: -15,
     line: { id: 'Mencari dan memesan ruang kosong di kampus.', en: 'Finds and books free rooms on campus.' },
     body: {

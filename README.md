@@ -1,6 +1,6 @@
 # Vivaldi Rasyid, portfolio
 
-Six apps as six books floating around the headline. Pick one up, throw it, or click it to open the project. Below the shelf: who I am, every app on its own panel, the trailers I edited, and two animations.
+Seven apps as seven books floating around the headline. Pick one up, throw it, or click it to open the project. Below the shelf: who I am, every app on its own panel, the trailers I edited, and two animations.
 
 Live at https://vivaldirasyid.vercel.app
 
@@ -39,4 +39,5 @@ A new project needs `public/covers/<id>.webp` and `public/shots/<id>.webp`. A tr
 - The panels below the shelf follow the page structure of [Kreatorlab](https://kreatorlab.id/). The code, colours, text and pictures are my own.
 - The typeface is [Inter Tight](https://github.com/rsms/inter), SIL Open Font License. The covers use Archivo, Funnel Display, Outfit, Overpass and Plus Jakarta Sans, all under the same licence.
 - The animations are my own, rendered in Blender.
+- The menu photos in the pictures and the trailer of Takar come from Wikimedia Commons. [Their names and licences](https://github.com/vivaldi-rasyid/takar/blob/main/internal/web/static/menu/CREDITS.md) are in the Takar repository.
 - Samurai is based on [Cheat Clip PRO](https://github.com/galihjuansaputra/cheat-clip-pro) by Johansa Juansaputra.

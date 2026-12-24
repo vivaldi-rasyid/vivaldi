@@ -10,11 +10,11 @@ A project is a book. The first screen is a shelf without gravity. Below it, each
 
 ## Order
 
-1. **Shelf**: the six books around the headline.
+1. **Shelf**: the seven books around the headline.
 2. **Moving line**: the tools. It stops while pointed at, and with the pause button.
 3. **About**: one large sentence, a yellow card with the university and the avatar, a white card with the rest.
 4. **Apps**: the four that can be tried are wide. The two without a demo share a row.
-5. **Video edits**: the three trailers, one large and two beside it.
+5. **Video edits**: the four trailers, two by two.
 6. **Animations**: the one dark panel, so the two clips stand out. The channel is not named.
 7. **Credit**.
 

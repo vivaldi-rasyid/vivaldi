@@ -3,7 +3,7 @@ import { films, filters, projects, tools, type Film, type Lang, type Project } f
 const words = {
   id: {
     title: 'Vivaldi Rasyid, pembuat aplikasi web',
-    about: 'Porto Vivaldi Rasyid, mahasiswa S1 Informatika Telkom University. Enam aplikasi jadi enam buku yang bisa diambil, dilempar, dan dibuka.',
+    about: 'Porto Vivaldi Rasyid, mahasiswa S1 Informatika Telkom University. Tujuh aplikasi jadi tujuh buku yang bisa diambil, dilempar, dan dibuka.',
     skip: 'Lewati rak buku', profile: 'Foto Vivaldi: pilih LinkedIn atau Instagram', nav: 'Isi halaman', links: ['Tentang aku', 'Aplikasi', 'Video edit', 'Animasi'], language: 'Bahasa',
     head: ['Dari database', 'sampai tombolnya.'], sub: 'Aku membangun aplikasi web. Tiap buku di sini satu proyek: ambil, lempar, atau buka.',
     cta: 'Lihat semua aplikasi', filter: 'Saring buku', shuffle: 'Kocok rak', hints: 'Seret untuk melempar. Klik untuk membuka.',
@@ -22,7 +22,7 @@ const words = {
         '<b>LansiaTerpadu</b><br>Pengabdian masyarakat Telkom University di Cipamokolan, 2025<br><i>Pendataan lansia. Aku merancang alur aplikasi dan database PostgreSQL.</i>',
       ]],
     ],
-    contents: 'Enam aplikasi. <em>Empat bisa langsung dicoba.</em>', visit: 'Buka', code: 'Kode',
+    contents: 'Tujuh aplikasi. <em>Empat bisa langsung dicoba.</em>', visit: 'Buka', code: 'Kode',
     play: 'Putar trailer', tools: 'Alat yang kupakai', github: 'GitHub Vivaldi Rasyid',
     videos: 'Video edit. <em>Trailer untuk aplikasiku.</em>', look: 'Lihat aplikasinya',
     films: 'Aku juga bikin <em>animasi 3D.</em>', filmsLead: 'Dua cuplikan dari cerita laron buatanku, dirender di Blender.', clip: 'Putar cuplikan',
@@ -31,7 +31,7 @@ const words = {
   },
   en: {
     title: 'Vivaldi Rasyid, web app maker',
-    about: 'The portfolio of Vivaldi Rasyid, Informatics student at Telkom University. Six apps as six books you can pick up, throw and open.',
+    about: 'The portfolio of Vivaldi Rasyid, Informatics student at Telkom University. Seven apps as seven books you can pick up, throw and open.',
     skip: 'Skip the books', profile: 'Photo of Vivaldi: choose LinkedIn or Instagram', nav: 'On this page', links: ['About me', 'Apps', 'Video edits', 'Animations'], language: 'Language',
     head: ['From the database', 'up to the buttons.'], sub: 'I build web apps. Every book here is one project: pick it up, throw it, or open it.',
     cta: 'See all apps', filter: 'Filter the books', shuffle: 'Shuffle the shelf', hints: 'Drag to throw. Click to open.',
@@ -50,7 +50,7 @@ const words = {
         '<b>LansiaTerpadu</b><br>Community service of Telkom University in Cipamokolan, 2025<br><i>Keeps records of older residents. I designed the application flow and the PostgreSQL database.</i>',
       ]],
     ],
-    contents: 'Six apps. <em>Four you can try right now.</em>', visit: 'Open', code: 'Code',
+    contents: 'Seven apps. <em>Four you can try right now.</em>', visit: 'Open', code: 'Code',
     play: 'Play the trailer', tools: 'Tools I use', github: 'GitHub of Vivaldi Rasyid',
     videos: 'Video edits. <em>Trailers for my apps.</em>', look: 'See the app',
     films: 'I also make <em>3D animations.</em>', filmsLead: 'Two clips from my own story about termites, rendered in Blender.', clip: 'Play the clip',

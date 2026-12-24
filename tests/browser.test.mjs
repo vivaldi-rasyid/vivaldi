@@ -12,7 +12,7 @@ before(async () => {
 })
 after(async () => { await browser.close(); await server.close() })
 
-const BOOKS = ['sepuh', 'ketuk', 'talang', 'rangkap', 'myruang', 'samurai']
+const BOOKS = ['sepuh', 'ketuk', 'talang', 'rangkap', 'takar', 'myruang', 'samurai']
 async function visit(options = {}, path = '/') {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options })
   const page = await context.newPage()
@@ -122,7 +122,7 @@ describe('the site', { concurrency: 4 }, () => {
 
   test('an app without a demo offers its code and its trailer', async () => {
     const page = await visit()
-    for (const id of ['myruang', 'samurai']) {
+    for (const id of ['takar', 'myruang', 'samurai']) {
       assert.deepEqual(await page.locator(`#${id} .go a`).evaluateAll((links) => links.map((a) => a.firstChild.data)), ['Putar trailer', 'Kode'])
       await page.click(`#${id} .trail`)
       await page.waitForFunction((id) => { const v = document.querySelector(`#video-${id} video`), b = v.getBoundingClientRect(); return v.currentTime > 0.2 && b.top >= 0 && b.bottom <= innerHeight }, id)
@@ -193,7 +193,7 @@ describe('the site', { concurrency: 4 }, () => {
     assert.deepEqual(await shown(), ['sepuh', 'ketuk', 'talang', 'rangkap'])
     await page.click('[data-filter=all]')
     await page.waitForTimeout(1300)
-    assert.equal((await shown()).length, 6)
+    assert.equal((await shown()).length, BOOKS.length)
     const [x1, y1] = await middle(page, 'sepuh')
     await page.click('#mini')
     await page.waitForTimeout(1600)
@@ -283,7 +283,7 @@ describe('the site', { concurrency: 4 }, () => {
 
   test('trailers wait for a press, play on the page and in the open book', async () => {
     const page = await visit()
-    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('video')].map((v) => v.preload)), Array(5).fill('none'))
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('video')].map((v) => v.preload)), Array(6).fill('none'))
     assert.ok(await page.evaluate(() => performance.getEntriesByType('resource').every((r) => !r.name.endsWith('.mp4'))), 'no video is fetched before a press')
     await page.click('#video-ketuk .player button')
     await page.waitForFunction(() => document.querySelector('#video-ketuk video').currentTime > 0.2)

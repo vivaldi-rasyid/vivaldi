@@ -1,4 +1,4 @@
-// Draws the six book covers and shrinks the screenshots. Needs Chrome; run again only when the art changes.
+// Draws the book covers and shrinks the screenshots. Needs Chrome; run again only when the art changes.
 import { chromium } from 'playwright-core'
 import fs from 'node:fs'
 
@@ -37,6 +37,10 @@ const covers = {
     <path d="M0 290h600v253H0z" fill="#f7bfd0"/><path d="M0 543h600v253H0z" fill="#f9e58c"/><path d="M0 0h600v56H0z" fill="#241d6b"/>
     <path d="M0 290h600M0 543h600" stroke="#241d6b" stroke-width="5" stroke-dasharray="20 14"/>
     ${[[200, '#241d6b'], [446, '#b8708c'], [699, '#b79a37']].map(([y, c]) => `<text x="40" y="${y}" font-size="126" letter-spacing="-5" textLength="430" lengthAdjust="spacingAndGlyphs" fill="${c}">Rangkap</text><path d="M500 ${y - 34}l24 26 42-68" fill="none" stroke="${c}" stroke-width="17"/>`).join('')}</svg>`,
+  takar: `<style>${font('J', 'PlusJakartaSans.ttf', 'font-weight:200 800')}</style><body style="background:#2a1812"><svg viewBox="0 0 600 796" font-family="J" font-weight="800">
+    <text x="46" y="176" font-size="172" letter-spacing="-9" fill="#fff">Takar</text>
+    <clipPath id="g"><path d="M84 262H516L462 740H138z"/></clipPath><g clip-path="url(#g)"><path d="M0 330H600V470H0z" fill="#ecd9c2"/><path d="M0 478H600V500H0z" fill="#9a8a80"/><path d="M0 508H600V540H0z" fill="#8a9a2b"/><path d="M0 548H600V612H0z" fill="#d98a2b"/><path d="M0 620H600V740H0z" fill="#b8430f"/></g>
+    <path d="M78 262L132 744H468L522 262" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   myruang: `<style>${font('J', 'PlusJakartaSans.ttf', 'font-weight:200 800')}</style><body style="background:#cdd9ec"><svg viewBox="0 0 600 796" font-family="J" font-weight="800">
     <text x="50" y="130" font-size="128" letter-spacing="-6" fill="#2b3145">My</text><text x="50" y="246" font-size="128" letter-spacing="-6" fill="#b3262c">Ruang</text>
     <path d="M44 284h512v512H44z" fill="#2b3145"/>${[302, 454, 606].map((y) => `<path d="M62 ${y}h476v134H62z" fill="#fff"/>`).join('')}${doors}<path d="M0 772h600v24H0z" fill="#2b3145"/></svg>`,
