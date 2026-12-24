@@ -123,7 +123,7 @@ describe('the site', { concurrency: 4 }, () => {
   test('an app without a demo offers its code and its trailer', async () => {
     const page = await visit()
     for (const id of ['takar', 'myruang', 'samurai']) {
-      assert.deepEqual(await page.locator(`#${id} .go a`).evaluateAll((links) => links.map((a) => a.firstChild.data)), ['Putar trailer', 'Kode'])
+      assert.deepEqual(await page.locator(`#${id} .go a`).evaluateAll((links) => links.map((a) => a.firstChild.data)), ['Putar trailer', 'Kode', ...(id === 'takar' ? ['Cerita di baliknya'] : [])])
       await page.click(`#${id} .trail`)
       await page.waitForFunction((id) => { const v = document.querySelector(`#video-${id} video`), b = v.getBoundingClientRect(); return v.currentTime > 0.2 && b.top >= 0 && b.bottom <= innerHeight }, id)
     }
@@ -166,6 +166,67 @@ describe('the site', { concurrency: 4 }, () => {
       assert.ok(Math.abs(name - lang) < 4 && menu > name + 40)
       await done(page)
     }
+  })
+
+  const STORIES = ['sepuh', 'ketuk', 'talang', 'rangkap', 'takar']
+  test('every app of my own leads to its story, and the stories lead on and back', async () => {
+    const page = await visit()
+    assert.deepEqual(await page.locator('.apps a[href^="/cerita/"]').evaluateAll((all) => all.map((a) => a.getAttribute('href'))), STORIES.map((id) => `/cerita/${id}/`))
+    await page.click('#sepuh a[href="/cerita/sepuh/"]')
+    for (const id of [...STORIES.slice(1), STORIES[0]]) { await page.click('article > .go a[href^="/cerita/"]'); await page.waitForURL(`**/cerita/${id}/`) }
+    await page.click('.lang a'); await page.waitForURL('**/en/story/sepuh/')
+    assert.equal(await page.getAttribute('html', 'lang'), 'en')
+    await page.click('article > .go a[href="/en/#isi"]'); await page.waitForSelector('.ready')
+    await page.waitForFunction(() => Math.abs(document.querySelector('#isi').getBoundingClientRect().top) < 40)
+    await done(page)
+  })
+
+  test('an open book leads to the story too', async () => {
+    const page = await visit()
+    await page.evaluate(() => document.querySelector('[data-id=talang]').click())
+    await page.click('.panel a[href="/cerita/talang/"]')
+    await page.waitForURL('**/cerita/talang/')
+    await done(page)
+  })
+
+  for (const width of [320, 768, 1280]) test(`${width} px wide: every story fits, and all its text can be read`, async () => {
+    const context = await browser.newContext({ viewport: { width, height: 800 } })
+    const page = await context.newPage()
+    for (const path of STORIES.flatMap((id) => [`/cerita/${id}/`, `/en/story/${id}/`])) {
+      await page.goto(url + path)
+      const found = await page.evaluate(() => {
+        const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+        const light = (colour) => { canvas.fillStyle = colour; canvas.fillRect(0, 0, 1, 1); return [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0) }
+        const back = (el) => { for (; el; el = el.parentElement) { const c = getComputedStyle(el).backgroundColor; if (c !== 'rgba(0, 0, 0, 0)') return c } return '#fff' }
+        const round = document.querySelector('.opening'), shape = getComputedStyle(round, '::before'), r = parseFloat(shape.width) / 2, at = round.getBoundingClientRect()
+        const x = at.left + parseFloat(shape.left) + r, y = at.top + parseFloat(shape.top) + r, bad = []
+        const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+        while (words.nextNode()) {
+          const el = words.currentNode.parentElement
+          if (!words.currentNode.data.trim() || el.closest('.hide, .skip')) continue
+          const [a, b] = [light(getComputedStyle(el).color), light(back(el))].sort((m, n) => n - m)
+          if ((a + 0.05) / (b + 0.05) < 4.5) bad.push('hard to read: ' + words.currentNode.data)
+          const range = document.createRange(); range.selectNodeContents(words.currentNode)
+          for (const t of range.getClientRects()) {
+            if (t.right > innerWidth + 1 || t.left < -1) bad.push('sticks out: ' + words.currentNode.data)
+            if (el.closest('.opening') && Math.hypot(Math.max(t.left - x, 0, x - t.right), Math.max(t.top - y, 0, y - t.bottom)) < r) bad.push('on the round shape: ' + words.currentNode.data)
+          }
+        }
+        if (document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push('page too wide')
+        return [bad, document.querySelectorAll('h1').length]
+      })
+      assert.deepEqual(found, [[], 1], path)
+    }
+    await context.close()
+  })
+
+  test('robots.txt points to a sitemap whose pages all exist', async () => {
+    const text = async (path) => { const r = await fetch(url + path); assert.equal(r.status, 200, path); return r.text() }
+    const site = 'https://vivaldirasyid.vercel.app'
+    assert.ok((await text('/robots.txt')).includes(`Sitemap: ${site}/sitemap.xml`))
+    const pages = [...(await text('/sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+    assert.equal(pages.length, 12)
+    for (const page of pages) assert.ok((await text(page.slice(site.length))).includes(`<link rel="canonical" href="${page}">`), page)
   })
 
   test('an address with a part in it opens there', async () => {
@@ -238,7 +299,7 @@ describe('the site', { concurrency: 4 }, () => {
       assert.ok(await page.locator('.panel .main').isVisible())
       await page.click('#close'); await closed(page); await page.waitForTimeout(900)
       await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await check('bottom')
-      const touched = await page.evaluate(() => [...document.querySelectorAll('.app, .films')].flatMap((box) => {
+      const touched = await page.evaluate(() => [...document.querySelectorAll('.app, .films, .contact')].flatMap((box) => {
         const round = getComputedStyle(box, '::before'), r = parseFloat(round.width) / 2, at = box.getBoundingClientRect()
         const x = at.left + parseFloat(round.left) + r, y = at.top + parseFloat(round.top) + r
         const words = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), hit = []

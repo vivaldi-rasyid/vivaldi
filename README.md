@@ -20,6 +20,7 @@ It opens at http://127.0.0.1:3500.
 | `npm run build` | checks the types and writes the site to `dist` |
 | `npm test` | tests the paths of the books, the files, the text and the colours |
 | `npm run test:browser` | builds, then uses the site in the installed Chrome with mouse, keyboard and touch |
+| `npm run share` | draws the pictures for shared links (`public/share`) and shrinks the pictures in the stories |
 | `npm run covers` | draws the covers and app pictures again from `art` |
 | `node scripts/measure.mjs` | measures size, paint times and frame times of the built site |
 
@@ -27,6 +28,9 @@ It opens at http://127.0.0.1:3500.
 
 - `src/projects.ts` has the projects, their colours, the animations and the tools. Start here to add something.
 - `src/page.ts` writes both pages while building, so all text is in the HTML and works without JavaScript.
+- `src/stories.ts` has the stories behind five of the apps, at `/cerita/<id>/` and `/en/story/<id>/`. Every statement in them comes from the README, code or tests of that app.
+- `src/certificates.ts` has the certificates, the same list as on LinkedIn.
+- `vite.config.ts` writes `robots.txt` and `sitemap.xml` while building, from the same list of pages.
 - `src/orbit.ts` is the movement: the ring around the headline, the lanes on a phone and the springs.
 - `src/main.ts` connects dragging, throwing, opening, filtering and pausing.
 

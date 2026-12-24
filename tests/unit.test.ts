@@ -3,7 +3,9 @@ import fs from 'node:fs'
 import { test } from 'node:test'
 import { clear, KEYS, lanes, ring, spring, type Pose } from '../src/orbit.ts'
 import { films, filters, projects } from '../src/projects.ts'
-import { render } from '../src/page.ts'
+import { certificates } from '../src/certificates.ts'
+import { pages, render, renderStory, site } from '../src/page.ts'
+import { address, stories } from '../src/stories.ts'
 
 const pose = (value: number) => Object.fromEntries(KEYS.map((key) => [key, value])) as Pose
 
@@ -63,7 +65,38 @@ test('every trailer and animation has a video and a still', () => {
   for (const file of files) for (const type of ['mp4', 'webp']) assert.ok(fs.existsSync(new URL(`../public/${file}.${type}`, import.meta.url)), `${file}.${type}`)
 })
 
+test('every story belongs to a project, has both languages, its two pages and its pictures', () => {
+  const there = (path: string) => assert.ok(fs.existsSync(new URL('../' + path, import.meta.url)), path)
+  for (const s of stories) {
+    assert.ok(projects.some((p) => p.id === s.id), s.id)
+    for (const text of [s.lead, ...s.parts.flatMap((p) => [p.head, ...p.text])]) assert.ok(text.id && text.en && text.id !== text.en, `${s.id}: ${text.id}`)
+    for (const lang of ['id', 'en'] as const) there(`${address(lang, s.id).slice(1)}index.html`)
+    for (const { picture } of s.parts) if (picture) there(`public/stories/${picture.file}.webp`)
+  }
+  assert.equal(pages.length, stories.length + 1)
+})
+
+test('certificates are the ten from LinkedIn, and each public link is its own', () => {
+  const list = certificates.flatMap((c) => c.list), links = list.flatMap((c) => c.link ?? [])
+  assert.equal(list.length, 10)
+  assert.equal(new Set(links).size, 9)
+  for (const link of links) assert.match(link, /^https:\/\/(www\.dicoding\.com\/certificates|cert\.efset\.org)\/\w+$/)
+})
+
 for (const lang of ['id', 'en'] as const) {
+  test(`${lang}: a shared link has a picture, an address and a language, on every page`, () => {
+    for (const [i, html] of [render(lang), ...stories.map((s) => renderStory(lang, s.id))].entries()) {
+      const meta = (name: string) => html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)">`))?.[1]
+      const picture = meta('og:image')!
+      assert.ok(picture.startsWith(site + '/share/'))
+      assert.ok(fs.statSync(new URL('../public' + picture.slice(site.length), import.meta.url)).size < 300_000, 'small enough for WhatsApp')
+      assert.equal(meta('og:url'), site + pages[i][lang])
+      assert.equal(meta('twitter:card'), 'summary_large_image')
+      assert.ok(html.includes(`<link rel="canonical" href="${site + pages[i][lang]}">`))
+      assert.match(html.slice(html.indexOf('id="kontak"')), /(Terbuka untuk magang, <em>proyek, dan freelance|Open to internships, <em>projects and freelance).*\n.*mailto:vivaldirasyid08@gmail\.com/)
+      assert.doesNotMatch(html, /\u2014/)
+    }
+  })
   test(`${lang}: every link inside the page has somewhere to go`, () => {
     const html = render(lang)
     const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1])

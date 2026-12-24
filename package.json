@@ -7,6 +7,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 3500 --strictPort --host 127.0.0.1",
     "covers": "node scripts/covers.mjs",
+    "share": "node scripts/share.mjs",
     "test": "node --test tests/unit.test.ts",
     "test:browser": "vite build --logLevel error && node --test tests/browser.test.mjs"
   },

@@ -1,4 +1,6 @@
+import { certificates, month } from './certificates.ts'
 import { films, filters, projects, tools, type Film, type Lang, type Project } from './projects.ts'
+import { address, stories, type Part } from './stories.ts'
 
 const words = {
   id: {
@@ -22,7 +24,10 @@ const words = {
         '<b>LansiaTerpadu</b><br>Pengabdian masyarakat Telkom University di Cipamokolan, 2025<br><i>Pendataan lansia. Aku merancang alur aplikasi dan database PostgreSQL.</i>',
       ]],
     ],
+    available: 'Terbuka untuk magang, <em>proyek, dan freelance.</em>', certificates: 'Sertifikat',
+    share: 'Dari database sampai tombolnya. Tujuh buku proyek Vivaldi Rasyid',
     contents: 'Tujuh aplikasi. <em>Empat bisa langsung dicoba.</em>', visit: 'Buka', code: 'Kode',
+    story: 'Cerita di baliknya', behind: 'Di balik', storyTitle: 'Cerita di balik', by: 'oleh Vivaldi Rasyid', nextStory: 'Cerita berikutnya', back: 'Semua aplikasi',
     play: 'Putar trailer', tools: 'Alat yang kupakai', github: 'GitHub Vivaldi Rasyid',
     videos: 'Video edit. <em>Trailer untuk aplikasiku.</em>', look: 'Lihat aplikasinya',
     films: 'Aku juga bikin <em>animasi 3D.</em>', filmsLead: 'Dua cuplikan dari cerita laron buatanku, dirender di Blender.', clip: 'Putar cuplikan',
@@ -50,7 +55,10 @@ const words = {
         '<b>LansiaTerpadu</b><br>Community service of Telkom University in Cipamokolan, 2025<br><i>Keeps records of older residents. I designed the application flow and the PostgreSQL database.</i>',
       ]],
     ],
+    available: 'Open to internships, <em>projects and freelance work.</em>', certificates: 'Certificates',
+    share: 'From the database up to the buttons. Seven project books by Vivaldi Rasyid',
     contents: 'Seven apps. <em>Four you can try right now.</em>', visit: 'Open', code: 'Code',
+    story: 'The story behind it', behind: 'Behind', storyTitle: 'The story behind', by: 'by Vivaldi Rasyid', nextStory: 'Next story', back: 'All apps',
     play: 'Play the trailer', tools: 'Tools I use', github: 'GitHub of Vivaldi Rasyid',
     videos: 'Video edits. <em>Trailers for my apps.</em>', look: 'See the app',
     films: 'I also make <em>3D animations.</em>', filmsLead: 'Two clips from my own story about termites, rendered in Blender.', clip: 'Play the clip',
@@ -59,7 +67,8 @@ const words = {
   },
 } satisfies Record<Lang, unknown>
 
-const site = 'https://vivaldirasyid.vercel.app'
+export const site = 'https://vivaldirasyid.vercel.app'
+const email = 'vivaldirasyid08@gmail.com'
 const out = 'target="_blank" rel="noopener"'
 const github = 'https://github.com/vivaldi-rasyid'
 const social = [['LinkedIn', 'https://www.linkedin.com/in/mvivaldirasyid/'], ['Instagram', 'https://www.instagram.com/vivaldrasyd']]
@@ -67,9 +76,48 @@ const icon = (path: string) => `<svg viewBox="0 0 20 20" width="20" height="20" 
 const colours = (p: Project) => `style="--cover:${p.cover};--spine:${p.spine};--end:${p.end}"`
 const panel = (p: Project) => `style="--panel:${p.panel[0]};--text:${p.panel[1]};--second:${p.panel[2]};--round:${p.panel[3]}"`
 
+/** Every page with its address in both languages. The sitemap is made from this. */
+export const pages: Record<Lang, string>[] = [{ id: '/', en: '/en/' }, ...stories.map((s) => ({ id: address('id', s.id), en: address('en', s.id) }))]
+
+/** What search engines and link previews read. The picture is public/share/<picture>-<lang>.jpg. */
+const head = (lang: Lang, page: Record<Lang, string>, title: string, about: string, picture: string, alt: string) => `<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${about}">
+<meta name="theme-color" content="#f3f0e8">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${about}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${site}${page[lang]}">
+<meta property="og:site_name" content="Vivaldi Rasyid">
+<meta property="og:locale" content="${lang === 'id' ? 'id_ID' : 'en_US'}">
+<meta property="og:image" content="${site}/share/${picture}-${lang}.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${alt}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${site}${page[lang]}">
+<link rel="alternate" hreflang="id" href="${site}${page.id}">
+<link rel="alternate" hreflang="en" href="${site}${page.en}">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">`
+
+const languages = (lang: Lang, page: Record<Lang, string>) => `<div class="pill lang" role="group" aria-label="${words[lang].language}">${(['id', 'en'] as const).map((l) => l === lang ? `<b aria-current="true">${l === 'id' ? 'Indonesia' : 'English'}</b>` : `<a href="${page[l]}" lang="${l}" hreflang="${l}">${l === 'id' ? 'Indonesia' : 'English'}</a>`).join('')}</div>`
+
+/** Closes the main part with how to reach me, then the credit. */
+const ending = (lang: Lang, last: string) => `<section id="kontak" class="contact">
+  <h2>${words[lang].available}</h2>
+  <p><a class="mail" href="mailto:${email}">${email}</a></p>
+  <p class="go">${[...social, ['GitHub', github]].map(([name, url]) => `<a href="${url}" ${out}>${name}</a>`).join('')}</p>
+</section>
+</main>
+<footer>
+  <p class="by">${words[lang].colophon} <a href="${social[0][1]}" ${out}>vivaldi-rasyid</a></p>
+  ${last}
+</footer>`
+
 export function render(lang: Lang): string {
   const t = words[lang]
-  const other = lang === 'id' ? '/en/' : '/'
   const cover = (p: Project, extra = 'decoding="async"') => `<img src="/covers/${p.id}.webp" width="600" height="796" alt="" draggable="false" ${extra}>`
 
   // An app that cannot be tried online leads with its trailer instead.
@@ -79,7 +127,7 @@ export function render(lang: Lang): string {
       <p class="line">${p.line[lang]}</p>
       <p>${p.body[lang]}</p>${p.aside ? `\n      <p class="aside">${p.aside[lang]}</p>` : ''}
       <p class="tech">${p.tech.join(', ')}</p>
-      <p class="go">${p.demo ? `<a class="main" href="${p.demo}" ${out}>${t.visit} ${p.name}</a>` : watch(p, 'main ')}<a href="${p.code}" ${out}>${t.code}<span class="hide"> ${p.name}</span></a>${p.trailer && p.demo ? watch(p) : ''}</p>
+      <p class="go">${p.demo ? `<a class="main" href="${p.demo}" ${out}>${t.visit} ${p.name}</a>` : watch(p, 'main ')}<a href="${p.code}" ${out}>${t.code}<span class="hide"> ${p.name}</span></a>${stories.some((s) => s.id === p.id) ? `<a href="${address(lang, p.id)}">${t.story}<span class="hide">: ${p.name}</span></a>` : ''}${p.trailer && p.demo ? watch(p) : ''}</p>
     </div>`
 
   // The player's own buttons come back once the big one is pressed, so it also works without JavaScript.
@@ -116,18 +164,7 @@ export function render(lang: Lang): string {
   const line = (hidden: boolean) => `<ul${hidden ? ' aria-hidden="true"' : ''}>${tools.map((tool) => `<li>${tool}</li>`).join('')}</ul>`
 
   return `<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${t.title}</title>
-<meta name="description" content="${t.about}">
-<meta name="theme-color" content="#f3f0e8">
-<meta property="og:title" content="${t.title}">
-<meta property="og:description" content="${t.about}">
-<meta property="og:type" content="website">
-<link rel="canonical" href="${site}${lang === 'id' ? '/' : '/en/'}">
-<link rel="alternate" hreflang="id" href="${site}/">
-<link rel="alternate" hreflang="en" href="${site}/en/">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
+${head(lang, pages[0], t.title, t.about, 'home', t.share)}
 <script>document.documentElement.classList.add('js')</script>
 <script type="module" src="/src/main.ts"></script>
 <link rel="stylesheet" href="/src/style.css">
@@ -140,7 +177,7 @@ export function render(lang: Lang): string {
     <a href="#atas">Vivaldi Rasyid</a>
   </div>
   <nav class="pill" aria-label="${t.nav}">${['tentang', 'isi', 'video', 'animasi'].map((id, i) => `<a href="#${id}">${t.links[i]}</a>`).join('')}</nav>
-  <div class="pill lang" role="group" aria-label="${t.language}">${(['id', 'en'] as const).map((l) => l === lang ? `<b aria-current="true">${l === 'id' ? 'Indonesia' : 'English'}</b>` : `<a href="${other}" lang="${l}" hreflang="${l}">${l === 'id' ? 'Indonesia' : 'English'}</a>`).join('')}</div>
+  ${languages(lang, pages[0])}
 </header>
 <main>
 <section id="atas" class="hero">
@@ -177,6 +214,10 @@ export function render(lang: Lang): string {
     ${facts(t.facts.slice(2))}
     <p class="go">${social.map(([name, url]) => `<a href="${url}" ${out}>${name}</a>`).join('')}</p>
   </div>
+  <div class="proof">
+    <h3>${t.certificates}</h3>
+    ${certificates.map(({ issuer, list }) => `<div><h4>${issuer}</h4><ul>${list.map((c) => `<li>${c.link ? `<a href="${c.link}" ${out}>${c.name[lang]}</a>` : `<span>${c.name[lang]}</span>`}<time datetime="${c.when}">${month(c.when, lang)}</time></li>`).join('')}</ul></div>`).join('\n    ')}
+  </div>
 </section>
 
 <section id="isi" class="apps">
@@ -193,11 +234,48 @@ export function render(lang: Lang): string {
   <div class="lead"><h2>${t.films}</h2><p>${t.filmsLead}</p></div>
   ${films.map(film).join('\n  ')}
 </section>
-</main>
-<footer>
-  <p class="by">${t.colophon} <a href="${social[0][1]}" ${out}>vivaldi-rasyid</a></p>
-  <p>${t.made}</p>
-  <p class="go">${social.map(([name, url]) => `<a href="${url}" ${out}>${name}</a>`).join('')}<a href="#atas">${t.top}</a></p>
-</footer>
+${ending(lang, `<p>${t.made}</p>
+  <p class="go"><a href="#atas">${t.top}</a></p>`)}
+</body>`
+}
+
+/** The page about how one app works inside. Plain HTML, without a script. */
+export function renderStory(lang: Lang, id: string): string {
+  const t = words[lang]
+  const at = stories.findIndex((s) => s.id === id)
+  const story = stories[at], next = stories[(at + 1) % stories.length]
+  const find = (id: string) => projects.find((p) => p.id === id)!
+  const p = find(id), home = pages[0][lang]
+
+  const sheet = ({ name, rows }: NonNullable<Part['sheet']>) => `<table><caption>${name[lang]}</caption><tbody>${rows.map(([a, b]) => `<tr><th scope="row">${a[lang]}</th><td>${b[lang]}</td></tr>`).join('')}</tbody></table>`
+  const picture = ({ file, width, height, alt }: NonNullable<Part['picture']>) => `<img src="/stories/${file}.webp" width="${width}" height="${height}" alt="${alt[lang]}" loading="lazy">`
+  const part = (one: Part) => `<section class="part">
+    <h2>${one.head[lang]}</h2>
+    <div>${one.text.map((line) => `<p>${line[lang]}</p>`).join('')}${one.sheet ? sheet(one.sheet) : ''}${one.picture ? picture(one.picture) : ''}</div>
+  </section>`
+
+  return `<head>
+${head(lang, pages[at + 1], `${t.storyTitle} ${p.name}, ${t.by}`, story.lead[lang], id, `${t.storyTitle} ${p.name}, ${t.by}`)}
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="story" ${panel(p)}>
+<header>
+  <div class="pill name"><a href="${home}">Vivaldi Rasyid</a></div>
+  ${languages(lang, pages[at + 1])}
+</header>
+<main>
+<div class="app opening">
+  <div class="detail">
+    <h1>${t.behind} <b>${p.name}</b></h1>
+    <p class="line">${story.lead[lang]}</p>
+    <p class="tech">${p.tech.join(', ')}</p>
+  </div>
+  <img src="/covers/${id}.webp" width="600" height="796" alt="" fetchpriority="high">
+</div>
+<article>
+  ${story.parts.map(part).join('\n  ')}
+  <p class="go">${p.demo ? `<a class="main" href="${p.demo}" ${out}>${t.visit} ${p.name}</a>` : ''}<a href="${p.code}" ${out}>${t.code}<span class="hide"> ${p.name}</span></a><a href="${address(lang, next.id)}">${t.nextStory}: ${find(next.id).name}</a><a href="${home}#isi">${t.back}</a></p>
+</article>
+${ending(lang, '')}
 </body>`
 }
