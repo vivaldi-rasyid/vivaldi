@@ -29,7 +29,7 @@ It opens at http://127.0.0.1:3500.
 - `src/projects.ts` has the projects, their colours, the animations and the tools. Start here to add something.
 - `src/page.ts` writes both pages while building, so all text is in the HTML and works without JavaScript.
 - `src/stories.ts` has the stories behind five of the apps, at `/cerita/<id>/` and `/en/story/<id>/`. Every statement in them comes from the README, code or tests of that app.
-- `src/certificates.ts` has the certificates, the list from LinkedIn plus EPrT. Those without a public page link to a picture in `public/certificates`, with the student and staff numbers covered.
+- `src/certificates.ts` has the certificates. Those without a public page link to a picture in `public/certificates`, with the student and staff numbers covered.
 - `vite.config.ts` writes `robots.txt` and `sitemap.xml` while building, from the same list of pages.
 - `src/orbit.ts` is the movement: the ring around the headline, the lanes on a phone and the springs.
 - `src/main.ts` connects dragging, throwing, opening, filtering and pausing.

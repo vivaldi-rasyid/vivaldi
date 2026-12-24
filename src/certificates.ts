@@ -11,11 +11,11 @@ export interface Certificate {
 const same = (name: string): Text => ({ id: name, en: name })
 const dicoding = (name: string, when: string, number: string): Certificate => ({ name: same(name), when, link: `https://www.dicoding.com/certificates/${number}` })
 
-/** The list from LinkedIn plus EPrT, newest first within each issuer. */
+/** Newest first within each issuer. */
 export const certificates: { issuer: string; list: Certificate[] }[] = [
   { issuer: 'HackerRank', list: [{ name: same('Problem Solving (Basic)'), when: '2026-12', link: 'https://www.hackerrank.com/certificates/bd03cc2933d8' }] },
   { issuer: 'EF SET', list: [{ name: { id: 'Bahasa Inggris, 66 dari 100 (C1 Advanced)', en: 'English, 66 out of 100 (C1 Advanced)' }, when: '2026-02', link: 'https://cert.efset.org/CL6aj9' }] },
-  { issuer: 'Telkom University', list: [{ name: { id: 'Pengabdian masyarakat LansiaTerpadu, panitia', en: 'LansiaTerpadu community service, committee member' }, when: '2025-11', link: '/certificates/lansiaterpadu.webp' }, { name: { id: 'Tes bahasa Inggris EPrT, skor 523', en: 'EPrT English Proficiency Test, score 523' }, when: '2024-10', link: '/certificates/eprt.webp' }] },
+  { issuer: 'Telkom University', list: [{ name: { id: 'Tes bahasa Inggris EPrT, skor 523', en: 'EPrT English Proficiency Test, score 523' }, when: '2024-10', link: '/certificates/eprt.webp' }] },
   {
     issuer: 'Dicoding Indonesia',
     list: [

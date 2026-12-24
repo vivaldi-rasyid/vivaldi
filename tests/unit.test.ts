@@ -76,10 +76,10 @@ test('every story belongs to a project, has both languages, its two pages and it
   assert.equal(pages.length, stories.length + 1)
 })
 
-test('the twelve certificates are listed, and each public link is its own', () => {
+test('the eleven certificates are listed, and each public link is its own', () => {
   const list = certificates.flatMap((c) => c.list), links = list.flatMap((c) => c.link ?? [])
-  assert.equal(list.length, 12)
-  assert.equal(new Set(links).size, 12)
+  assert.equal(list.length, 11)
+  assert.equal(new Set(links).size, 11)
   for (const link of links) assert.match(link, /^https:\/\/(www\.(dicoding|hackerrank)\.com\/certificates|cert\.efset\.org)\/\w+$|^\/certificates\/[a-z-]+\.webp$/)
 })
 
@@ -113,7 +113,7 @@ for (const lang of ['id', 'en'] as const) {
     assert.doesNotMatch(html, /zenolarp|tiktok|youtube\.com\/(@|channel)/i, 'the films, not the channel')
     assert.deepEqual([...html.matchAll(/href="(https:\/\/www\.youtube\.com[^"]*)"/g)].map((m) => m[1]), films.flatMap((f) => f.youtube ?? []))
     const pictures = [...html.matchAll(/href="(\/certificates\/[^"]+)"/g)].map((m) => m[1])
-    assert.equal(pictures.length, 4)
+    assert.equal(pictures.length, 3)
     for (const path of pictures) assert.ok(fs.existsSync(new URL('../public' + path, import.meta.url)), path)
   })
 }
