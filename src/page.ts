@@ -59,7 +59,7 @@ const words = {
   },
 } satisfies Record<Lang, unknown>
 
-const site = 'https://vivaldiporto.vercel.app'
+const site = 'https://vivaldirasyid.vercel.app'
 const out = 'target="_blank" rel="noopener"'
 const github = 'https://github.com/vivaldi-rasyid'
 const social = [['LinkedIn', 'https://www.linkedin.com/in/mvivaldirasyid/'], ['Instagram', 'https://www.instagram.com/vivaldrasyd']]
