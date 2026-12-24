@@ -130,12 +130,12 @@ describe('the site', { concurrency: 4 }, () => {
     await done(page)
   })
 
-  test('the photo offers LinkedIn and Instagram, with mouse and keyboard', async () => {
+  test('the photo offers LinkedIn, Instagram and email, with mouse and keyboard', async () => {
     const page = await visit({ viewport: { width: 320, height: 640 } })
     const links = page.locator('.name details a')
     assert.equal(await links.first().isVisible(), false)
     await page.click('.name summary')
-    assert.deepEqual(await links.evaluateAll((all) => all.map((a) => a.href)), ['https://www.linkedin.com/in/mvivaldirasyid/', 'https://www.instagram.com/vivaldrasyd'])
+    assert.deepEqual(await links.evaluateAll((all) => all.map((a) => a.href)), ['https://www.linkedin.com/in/mvivaldirasyid/', 'https://www.instagram.com/vivaldrasyd', 'mailto:vivaldirasyid08@gmail.com'])
     assert.ok(await links.evaluateAll((all) => all.every((a) => { const r = a.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === a && r.height >= 44 })), 'nothing lies over the choices')
     await page.mouse.click(160, 400)
     assert.equal(await links.first().isVisible(), false)

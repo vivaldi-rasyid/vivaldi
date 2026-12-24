@@ -6,7 +6,7 @@ const words = {
   id: {
     title: 'Vivaldi Rasyid, pembuat aplikasi web',
     about: 'Porto Vivaldi Rasyid, mahasiswa S1 Informatika Telkom University. Tujuh aplikasi jadi tujuh buku yang bisa diambil, dilempar, dan dibuka.',
-    skip: 'Lewati rak buku', profile: 'Foto Vivaldi: pilih LinkedIn atau Instagram', nav: 'Isi halaman', links: ['Tentang aku', 'Aplikasi', 'Video edit', 'Animasi'], language: 'Bahasa',
+    skip: 'Lewati rak buku', profile: 'Foto Vivaldi: pilih LinkedIn, Instagram, atau email', nav: 'Isi halaman', links: ['Tentang aku', 'Aplikasi', 'Video edit', 'Animasi'], language: 'Bahasa',
     head: ['Dari database', 'sampai tombolnya.'], sub: 'Aku membangun aplikasi web. Tiap buku di sini satu proyek: ambil, lempar, atau buka.',
     cta: 'Lihat semua aplikasi', filter: 'Saring buku', shuffle: 'Kocok rak', hints: 'Seret untuk melempar. Klik untuk membuka.',
     view: 'Susunan buku', float: 'Melayang', tidy: 'Rapi', stop: 'Hentikan gerakan', go: 'Jalankan gerakan',
@@ -15,8 +15,8 @@ const words = {
     facts: [
       ['Kuliah', ['<b>Telkom University</b>, Bandung', 'S1 Informatika, 2024 sampai sekarang', 'IPK 3,87 dari 4,00']],
       ['Sekolah', ['<b>SMAN 25 Bandung</b>, MIPA, 2021 sampai 2024']],
-      ['Mengajar', ['<b>Asisten laboratorium</b> Struktur Data serta Algoritma dan Pemrograman, 2025 sampai sekarang', '<b>Asisten dosen</b> Kalkulus serta Algoritma dan Pemrograman, 2025 sampai sekarang']],
-      ['Penghargaan', ['<b>Best Capstone Project</b>, Asah oleh Dicoding bersama Accenture, 2026', '<b>Juara 2</b> lomba Kalkulus dan Fisika, CONTENT HMTI, 2024']],
+      ['Mengajar', ['<b>Asisten laboratorium</b> Struktur Data serta Algoritma dan Pemrograman, 2025 sampai sekarang', '<b>Asisten dosen</b> Kalkulus serta Algoritma dan Pemrograman, 2026 sampai sekarang']],
+      ['Penghargaan', ['<a href="/certificates/best-capstone.webp" target="_blank" rel="noopener"><b>Best Capstone Project</b></a>, Asah oleh Dicoding bersama Accenture, 2026', '<a href="/certificates/caption.webp" target="_blank" rel="noopener"><b>Juara 2</b></a> lomba Kalkulus dan Fisika, CONTENT HMTI, 2024']],
       ['Pengalaman', [
         '<b>Unicost</b><br>Proyek capstone Asah oleh Dicoding bersama Accenture, <span class="year">2025-2026</span><br><i>Aplikasi perkiraan biaya pengadaan. Tim berlima, aku merancang database dan tampilan fitur produk.</i>',
         '<b>ScholarGo</b><br>Advance Software Engineering Laboratory, Telkom University, <span class="year">2025-2026</span><br><i>Pencari info beasiswa Telkom. Aku membangun back-end dengan Node.js.</i>',
@@ -30,14 +30,14 @@ const words = {
     story: 'Cerita di baliknya', behind: 'Di balik', storyTitle: 'Cerita di balik', by: 'oleh Vivaldi Rasyid', nextStory: 'Cerita berikutnya', back: 'Semua aplikasi',
     play: 'Putar trailer', tools: 'Alat yang kupakai', github: 'GitHub Vivaldi Rasyid',
     videos: 'Video edit. <em>Trailer untuk aplikasiku.</em>', look: 'Lihat aplikasinya',
-    films: 'Aku juga bikin <em>animasi 3D.</em>', filmsLead: 'Dua cuplikan dari cerita laron buatanku, dirender di Blender.', clip: 'Putar cuplikan',
+    films: 'Aku juga bikin <em>animasi 3D.</em>', filmsLead: 'Dua cuplikan dari cerita laron buatanku, dirender di Blender.', clip: 'Putar cuplikan', watch: 'Tonton di YouTube',
     colophon: 'Porto ini dibuat oleh', made: 'Bukunya digambar dengan CSS, sampulnya kugambar dari tampilan tiap proyek.', top: 'Kembali ke rak',
     thrown: ['Lemparan bagus.', 'Selalu pulang lagi.', 'Gravitasi tidak wajib.'], shuffled: 'Rak dikocok.',
   },
   en: {
     title: 'Vivaldi Rasyid, web app maker',
     about: 'The portfolio of Vivaldi Rasyid, Informatics student at Telkom University. Seven apps as seven books you can pick up, throw and open.',
-    skip: 'Skip the books', profile: 'Photo of Vivaldi: choose LinkedIn or Instagram', nav: 'On this page', links: ['About me', 'Apps', 'Video edits', 'Animations'], language: 'Language',
+    skip: 'Skip the books', profile: 'Photo of Vivaldi: choose LinkedIn, Instagram or email', nav: 'On this page', links: ['About me', 'Apps', 'Video edits', 'Animations'], language: 'Language',
     head: ['From the database', 'up to the buttons.'], sub: 'I build web apps. Every book here is one project: pick it up, throw it, or open it.',
     cta: 'See all apps', filter: 'Filter the books', shuffle: 'Shuffle the shelf', hints: 'Drag to throw. Click to open.',
     view: 'Arrange the books', float: 'Floating', tidy: 'Tidy', stop: 'Stop the motion', go: 'Start the motion',
@@ -46,8 +46,8 @@ const words = {
     facts: [
       ['University', ['<b>Telkom University</b>, Bandung', 'Bachelor of Informatics, 2024 to present', 'GPA 3.87 out of 4.00']],
       ['School', ['<b>SMAN 25 Bandung</b>, Mathematics and Natural Sciences, 2021 to 2024']],
-      ['Teaching', ['<b>Laboratory assistant</b> for Data Structures and for Algorithms and Programming, 2025 to present', '<b>Teaching assistant</b> for Calculus and for Algorithms and Programming, 2025 to present']],
-      ['Awards', ['<b>Best Capstone Project</b>, Asah led by Dicoding with Accenture, 2026', '<b>2nd place</b>, Calculus and Physics Competition, CONTENT HMTI, 2024']],
+      ['Teaching', ['<b>Laboratory assistant</b> for Data Structures and for Algorithms and Programming, 2025 to present', '<b>Teaching assistant</b> for Calculus and for Algorithms and Programming, 2026 to present']],
+      ['Awards', ['<a href="/certificates/best-capstone.webp" target="_blank" rel="noopener"><b>Best Capstone Project</b></a>, Asah led by Dicoding with Accenture, 2026', '<a href="/certificates/caption.webp" target="_blank" rel="noopener"><b>2nd place</b></a>, Calculus and Physics Competition, CONTENT HMTI, 2024']],
       ['Experience', [
         '<b>Unicost</b><br>Capstone project at Asah, led by Dicoding with Accenture, <span class="year">2025-2026</span><br><i>Estimates procurement costs. In a team of five, I designed the database and the interface of the product feature.</i>',
         '<b>ScholarGo</b><br>Advance Software Engineering Laboratory, Telkom University, <span class="year">2025-2026</span><br><i>Finds Telkom scholarships. I built the back-end with Node.js.</i>',
@@ -61,7 +61,7 @@ const words = {
     story: 'The story behind it', behind: 'Behind', storyTitle: 'The story behind', by: 'by Vivaldi Rasyid', nextStory: 'Next story', back: 'All apps',
     play: 'Play the trailer', tools: 'Tools I use', github: 'GitHub of Vivaldi Rasyid',
     videos: 'Video edits. <em>Trailers for my apps.</em>', look: 'See the app',
-    films: 'I also make <em>3D animations.</em>', filmsLead: 'Two clips from my own story about termites, rendered in Blender.', clip: 'Play the clip',
+    films: 'I also make <em>3D animations.</em>', filmsLead: 'Two clips from my own story about termites, rendered in Blender.', clip: 'Play the clip', watch: 'Watch on YouTube',
     colophon: 'This portfolio is made by', made: 'The books are drawn with CSS. I drew each cover from the project it belongs to.', top: 'Back to the shelf',
     thrown: ['Nice arm.', 'It always comes home.', 'Gravity is optional.'], shuffled: 'Shelf shuffled.',
   },
@@ -156,7 +156,7 @@ export function render(lang: Lang): string {
   const film = (f: Film) => `<article class="film">
     ${player(`/shorts/${f.id}`, 'width="480" height="854"', t.clip, f.name[lang])}
     <h3>${f.name[lang]}</h3>
-    <p>${f.line[lang]}</p>
+    <p>${f.line[lang]}</p>${f.youtube ? `\n    <p class="go"><a href="${f.youtube}" ${out}>${t.watch}</a></p>` : ''}
   </article>`
 
   const facts = (list: unknown[][]) => `<dl>${list.map(([name, lines]) => `<div><dt>${name}</dt>${(lines as string[]).map((l) => `<dd>${l}</dd>`).join('')}</div>`).join('')}</dl>`
@@ -173,7 +173,7 @@ ${head(lang, pages[0], t.title, t.about, 'home', t.share)}
 <a class="skip" href="#tentang">${t.skip}</a>
 <header>
   <div class="pill name">
-    <details><summary aria-label="${t.profile}"><img src="/photo.webp" width="132" height="132" alt=""></summary><p>${social.map(([name, url]) => `<a href="${url}" ${out}>${name}</a>`).join('')}</p></details>
+    <details><summary aria-label="${t.profile}"><img src="/photo.webp" width="132" height="132" alt=""></summary><p>${social.map(([name, url]) => `<a href="${url}" ${out}>${name}</a>`).join('')}<a href="mailto:${email}">Email</a></p></details>
     <a href="#atas">Vivaldi Rasyid</a>
   </div>
   <nav class="pill" aria-label="${t.nav}">${['tentang', 'isi', 'video', 'animasi'].map((id, i) => `<a href="#${id}">${t.links[i]}</a>`).join('')}</nav>
@@ -212,7 +212,6 @@ ${head(lang, pages[0], t.title, t.about, 'home', t.share)}
   </div>
   <div class="rest">
     ${facts(t.facts.slice(2))}
-    <p class="go">${social.map(([name, url]) => `<a href="${url}" ${out}>${name}</a>`).join('')}</p>
   </div>
   <div class="proof">
     <h3>${t.certificates}</h3>

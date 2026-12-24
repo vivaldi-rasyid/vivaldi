@@ -76,11 +76,11 @@ test('every story belongs to a project, has both languages, its two pages and it
   assert.equal(pages.length, stories.length + 1)
 })
 
-test('certificates are the ten from LinkedIn, and each public link is its own', () => {
+test('certificates are the eleven from LinkedIn, and each public link is its own', () => {
   const list = certificates.flatMap((c) => c.list), links = list.flatMap((c) => c.link ?? [])
-  assert.equal(list.length, 10)
-  assert.equal(new Set(links).size, 9)
-  for (const link of links) assert.match(link, /^https:\/\/(www\.dicoding\.com\/certificates|cert\.efset\.org)\/\w+$/)
+  assert.equal(list.length, 11)
+  assert.equal(new Set(links).size, 11)
+  for (const link of links) assert.match(link, /^https:\/\/(www\.(dicoding|hackerrank)\.com\/certificates|cert\.efset\.org)\/\w+$|^\/certificates\/[a-z-]+\.webp$/)
 })
 
 for (const lang of ['id', 'en'] as const) {
@@ -110,7 +110,11 @@ for (const lang of ['id', 'en'] as const) {
     assert.match(html, lang === 'id' ? /Ini bukan situs resmi, dan semua orang di dalamnya karangan/ : /not an official site, and everybody in it is made up/)
     assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/in\/mvivaldirasyid\/"[^>]*>vivaldi-rasyid<\/a>/)
     assert.doesNotMatch(html, /\u2014/)
-    assert.doesNotMatch(html, /youtube|tiktok/i, 'no link to a video channel')
+    assert.doesNotMatch(html, /zenolarp|tiktok|youtube\.com\/(@|channel)/i, 'the films, not the channel')
+    assert.deepEqual([...html.matchAll(/href="(https:\/\/www\.youtube\.com[^"]*)"/g)].map((m) => m[1]), films.flatMap((f) => f.youtube ?? []))
+    const pictures = [...html.matchAll(/href="(\/certificates\/[^"]+)"/g)].map((m) => m[1])
+    assert.equal(pictures.length, 3)
+    for (const path of pictures) assert.ok(fs.existsSync(new URL('../public' + path, import.meta.url)), path)
   })
 }
 

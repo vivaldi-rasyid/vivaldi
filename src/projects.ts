@@ -129,6 +129,8 @@ export interface Film {
   id: string
   name: Text
   line: Text
+  /** The whole film, once it is public. */
+  youtube?: string
 }
 
 /** Clips of my own animations. */
@@ -137,6 +139,7 @@ export const films: Film[] = [
     id: 'laron-1',
     name: { id: 'Mati lampu, satu orang hilang', en: 'The lights went out and somebody is missing' },
     line: { id: 'Bagian 1. Tiap mati lampu, satu orang di kampungku hilang.', en: 'Part 1. Every time the power goes out, somebody in my village goes missing.' },
+    youtube: 'https://www.youtube.com/shorts/1RKHPdbtMbU',
   },
   {
     id: 'laron-2',

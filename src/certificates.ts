@@ -4,7 +4,7 @@ export interface Certificate {
   name: Text
   /** Year and month, as on the certificate. */
   when: string
-  /** Its public page. The community service certificate has none. */
+  /** Its public page, or a picture of it where there is none. */
   link?: string
 }
 
@@ -13,8 +13,9 @@ const dicoding = (name: string, when: string, number: string): Certificate => ({
 
 /** The same list as on LinkedIn, newest first within each issuer. */
 export const certificates: { issuer: string; list: Certificate[] }[] = [
+  { issuer: 'HackerRank', list: [{ name: same('Problem Solving (Basic)'), when: '2026-12', link: 'https://www.hackerrank.com/certificates/bd03cc2933d8' }] },
   { issuer: 'EF SET', list: [{ name: { id: 'Bahasa Inggris, 66 dari 100 (C1 Advanced)', en: 'English, 66 out of 100 (C1 Advanced)' }, when: '2026-02', link: 'https://cert.efset.org/CL6aj9' }] },
-  { issuer: 'Telkom University', list: [{ name: { id: 'Pengabdian masyarakat LansiaTerpadu, panitia', en: 'LansiaTerpadu community service, committee member' }, when: '2025-11' }] },
+  { issuer: 'Telkom University', list: [{ name: { id: 'Pengabdian masyarakat LansiaTerpadu, panitia', en: 'LansiaTerpadu community service, committee member' }, when: '2025-11', link: '/certificates/lansiaterpadu.webp' }] },
   {
     issuer: 'Dicoding Indonesia',
     list: [
