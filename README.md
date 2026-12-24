@@ -1,0 +1,42 @@
+# Vivaldi Rasyid, portfolio
+
+Six apps as six books floating around the headline. Pick one up, throw it, or click it to open the project. Below the shelf: who I am, every app on its own panel, the trailers I edited, and two animations.
+
+Live at https://vivaldiporto.vercel.app
+
+Indonesian at `/`, English at `/en/`.
+
+## Run it
+
+```
+npm install
+npm run dev
+```
+
+It opens at http://127.0.0.1:3500.
+
+| Command | What it does |
+|---|---|
+| `npm run build` | checks the types and writes the site to `dist` |
+| `npm test` | tests the paths of the books, the files, the text and the colours |
+| `npm run test:browser` | builds, then uses the site in the installed Chrome with mouse, keyboard and touch |
+| `npm run covers` | draws the covers and app pictures again from `art` |
+| `node scripts/measure.mjs` | measures size, paint times and frame times of the built site |
+
+## How it is made
+
+- `src/projects.ts` has the projects, their colours, the animations and the tools. Start here to add something.
+- `src/page.ts` writes both pages while building, so all text is in the HTML and works without JavaScript.
+- `src/orbit.ts` is the movement: the ring around the headline, the lanes on a phone and the springs.
+- `src/main.ts` connects dragging, throwing, opening, filtering and pausing.
+
+The books are HTML and CSS, without a 3D library or WebGL. When the computer cannot keep up, the shine and paper edges go first, and then the floating stops. The books can still be thrown and opened.
+
+A new project needs `public/covers/<id>.webp` and `public/shots/<id>.webp`. A trailer goes in `public/trailers` and an animation in `public/shorts`, each as `.mp4` and `.webp`. No video is downloaded before somebody presses play.
+
+## Sources
+
+- The panels below the shelf follow the page structure of [Kreatorlab](https://kreatorlab.id/). The code, colours, text and pictures are my own.
+- The typeface is [Inter Tight](https://github.com/rsms/inter), SIL Open Font License. The covers use Archivo, Funnel Display, Outfit, Overpass and Plus Jakarta Sans, all under the same licence.
+- The animations are my own, rendered in Blender.
+- Samurai is based on [Cheat Clip PRO](https://github.com/galihjuansaputra/cheat-clip-pro) by Johansa Juansaputra.

@@ -1,0 +1,203 @@
+import { films, filters, projects, tools, type Film, type Lang, type Project } from './projects.ts'
+
+const words = {
+  id: {
+    title: 'Vivaldi Rasyid, pembuat aplikasi web',
+    about: 'Porto Vivaldi Rasyid, mahasiswa S1 Informatika Telkom University. Enam aplikasi jadi enam buku yang bisa diambil, dilempar, dan dibuka.',
+    skip: 'Lewati rak buku', profile: 'Foto Vivaldi: pilih LinkedIn atau Instagram', nav: 'Isi halaman', links: ['Tentang aku', 'Aplikasi', 'Video edit', 'Animasi'], language: 'Bahasa',
+    head: ['Dari database', 'sampai tombolnya.'], sub: 'Aku membangun aplikasi web. Tiap buku di sini satu proyek: ambil, lempar, atau buka.',
+    cta: 'Lihat semua aplikasi', filter: 'Saring buku', shuffle: 'Kocok rak', hints: 'Seret untuk melempar. Klik untuk membuka.',
+    view: 'Susunan buku', float: 'Melayang', tidy: 'Rapi', stop: 'Hentikan gerakan', go: 'Jalankan gerakan',
+    close: 'Tutup buku', prev: 'Buku sebelumnya', next: 'Buku berikutnya', open: 'Buka buku',
+    bio: 'Aku Muhammad Vivaldi Rasyid. <em>Mahasiswa S1 Informatika di Telkom University.</em>',
+    facts: [
+      ['Kuliah', ['<b>Telkom University</b>, Bandung', 'S1 Informatika, 2024 sampai sekarang', 'IPK 3,87 dari 4,00']],
+      ['Sekolah', ['<b>SMAN 25 Bandung</b>, MIPA, 2021 sampai 2024']],
+      ['Mengajar', ['<b>Asisten laboratorium</b> Struktur Data serta Algoritma dan Pemrograman, 2025 sampai sekarang', '<b>Asisten dosen</b> Kalkulus serta Algoritma dan Pemrograman, 2025 sampai sekarang']],
+      ['Penghargaan', ['<b>Best Capstone Project</b>, Asah oleh Dicoding bersama Accenture, 2026', '<b>Juara 2</b> lomba Kalkulus dan Fisika, CONTENT HMTI, 2024']],
+      ['Pengalaman', [
+        '<b>Unicost</b><br>Proyek capstone Asah oleh Dicoding bersama Accenture, <span class="year">2025-2026</span><br><i>Aplikasi perkiraan biaya pengadaan. Tim berlima, aku merancang database dan tampilan fitur produk.</i>',
+        '<b>ScholarGo</b><br>Advance Software Engineering Laboratory, Telkom University, <span class="year">2025-2026</span><br><i>Pencari info beasiswa Telkom. Aku membangun back-end dengan Node.js.</i>',
+        '<b>HydropoMe</b><br>Mobile Innovation Laboratory, Telkom University, <span class="year">2025-2026</span><br><i>Pemandu hidroponik untuk pemula. Aku membuat tampilannya dengan Flutter.</i>',
+        '<b>LansiaTerpadu</b><br>Pengabdian masyarakat Telkom University di Cipamokolan, 2025<br><i>Pendataan lansia. Aku merancang alur aplikasi dan database PostgreSQL.</i>',
+      ]],
+    ],
+    contents: 'Enam aplikasi. <em>Empat bisa langsung dicoba.</em>', visit: 'Buka', code: 'Kode',
+    play: 'Putar trailer', tools: 'Alat yang kupakai', github: 'GitHub Vivaldi Rasyid',
+    videos: 'Video edit. <em>Trailer untuk aplikasiku.</em>', look: 'Lihat aplikasinya',
+    films: 'Aku juga bikin <em>animasi 3D.</em>', filmsLead: 'Dua cuplikan dari cerita laron buatanku, dirender di Blender.', clip: 'Putar cuplikan',
+    colophon: 'Porto ini dibuat oleh', made: 'Bukunya digambar dengan CSS, sampulnya kugambar dari tampilan tiap proyek.', top: 'Kembali ke rak',
+    thrown: ['Lemparan bagus.', 'Selalu pulang lagi.', 'Gravitasi tidak wajib.'], shuffled: 'Rak dikocok.',
+  },
+  en: {
+    title: 'Vivaldi Rasyid, web app maker',
+    about: 'The portfolio of Vivaldi Rasyid, Informatics student at Telkom University. Six apps as six books you can pick up, throw and open.',
+    skip: 'Skip the books', profile: 'Photo of Vivaldi: choose LinkedIn or Instagram', nav: 'On this page', links: ['About me', 'Apps', 'Video edits', 'Animations'], language: 'Language',
+    head: ['From the database', 'up to the buttons.'], sub: 'I build web apps. Every book here is one project: pick it up, throw it, or open it.',
+    cta: 'See all apps', filter: 'Filter the books', shuffle: 'Shuffle the shelf', hints: 'Drag to throw. Click to open.',
+    view: 'Arrange the books', float: 'Floating', tidy: 'Tidy', stop: 'Stop the motion', go: 'Start the motion',
+    close: 'Close the book', prev: 'Previous book', next: 'Next book', open: 'Open the book',
+    bio: 'I am Muhammad Vivaldi Rasyid. <em>I study Informatics at Telkom University.</em>',
+    facts: [
+      ['University', ['<b>Telkom University</b>, Bandung', 'Bachelor of Informatics, 2024 to present', 'GPA 3.87 out of 4.00']],
+      ['School', ['<b>SMAN 25 Bandung</b>, Mathematics and Natural Sciences, 2021 to 2024']],
+      ['Teaching', ['<b>Laboratory assistant</b> for Data Structures and for Algorithms and Programming, 2025 to present', '<b>Teaching assistant</b> for Calculus and for Algorithms and Programming, 2025 to present']],
+      ['Awards', ['<b>Best Capstone Project</b>, Asah led by Dicoding with Accenture, 2026', '<b>2nd place</b>, Calculus and Physics Competition, CONTENT HMTI, 2024']],
+      ['Experience', [
+        '<b>Unicost</b><br>Capstone project at Asah, led by Dicoding with Accenture, <span class="year">2025-2026</span><br><i>Estimates procurement costs. In a team of five, I designed the database and the interface of the product feature.</i>',
+        '<b>ScholarGo</b><br>Advance Software Engineering Laboratory, Telkom University, <span class="year">2025-2026</span><br><i>Finds Telkom scholarships. I built the back-end with Node.js.</i>',
+        '<b>HydropoMe</b><br>Mobile Innovation Laboratory, Telkom University, <span class="year">2025-2026</span><br><i>Guides beginners in hydroponics. I built the interface with Flutter.</i>',
+        '<b>LansiaTerpadu</b><br>Community service of Telkom University in Cipamokolan, 2025<br><i>Keeps records of older residents. I designed the application flow and the PostgreSQL database.</i>',
+      ]],
+    ],
+    contents: 'Six apps. <em>Four you can try right now.</em>', visit: 'Open', code: 'Code',
+    play: 'Play the trailer', tools: 'Tools I use', github: 'GitHub of Vivaldi Rasyid',
+    videos: 'Video edits. <em>Trailers for my apps.</em>', look: 'See the app',
+    films: 'I also make <em>3D animations.</em>', filmsLead: 'Two clips from my own story about termites, rendered in Blender.', clip: 'Play the clip',
+    colophon: 'This portfolio is made by', made: 'The books are drawn with CSS. I drew each cover from the project it belongs to.', top: 'Back to the shelf',
+    thrown: ['Nice arm.', 'It always comes home.', 'Gravity is optional.'], shuffled: 'Shelf shuffled.',
+  },
+} satisfies Record<Lang, unknown>
+
+const site = 'https://vivaldiporto.vercel.app'
+const out = 'target="_blank" rel="noopener"'
+const github = 'https://github.com/vivaldi-rasyid'
+const social = [['LinkedIn', 'https://www.linkedin.com/in/mvivaldirasyid/'], ['Instagram', 'https://www.instagram.com/vivaldrasyd']]
+const icon = (path: string) => `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>`
+const colours = (p: Project) => `style="--cover:${p.cover};--spine:${p.spine};--end:${p.end}"`
+const panel = (p: Project) => `style="--panel:${p.panel[0]};--text:${p.panel[1]};--second:${p.panel[2]};--round:${p.panel[3]}"`
+
+export function render(lang: Lang): string {
+  const t = words[lang]
+  const other = lang === 'id' ? '/en/' : '/'
+  const cover = (p: Project, extra = 'decoding="async"') => `<img src="/covers/${p.id}.webp" width="600" height="796" alt="" draggable="false" ${extra}>`
+
+  // An app that cannot be tried online leads with its trailer instead.
+  const watch = (p: Project, look = '') => `<a class="${look}trail" href="#video-${p.id}">${t.play}<span class="hide"> ${p.name}</span></a>`
+  const detail = (p: Project) => `<div class="detail">
+      <h3>${p.name}</h3>
+      <p class="line">${p.line[lang]}</p>
+      <p>${p.body[lang]}</p>${p.aside ? `\n      <p class="aside">${p.aside[lang]}</p>` : ''}
+      <p class="tech">${p.tech.join(', ')}</p>
+      <p class="go">${p.demo ? `<a class="main" href="${p.demo}" ${out}>${t.visit} ${p.name}</a>` : watch(p, 'main ')}<a href="${p.code}" ${out}>${t.code}<span class="hide"> ${p.name}</span></a>${p.trailer && p.demo ? watch(p) : ''}</p>
+    </div>`
+
+  // The player's own buttons come back once the big one is pressed, so it also works without JavaScript.
+  const player = (src: string, size: string, label: string, name: string, extra = '') => `<div class="player"><video controls ${extra}playsinline preload="none" poster="${src}.webp" ${size} src="${src}.mp4" aria-label="${label}: ${name}"></video><button type="button" hidden>${label}<span class="hide">: ${name}</span></button></div>`
+  const trailer = (p: Project) => player(`/trailers/${p.id}`, 'width="1280" height="720"', t.play, p.name)
+  const shot = (p: Project) => `<img class="shot" src="/shots/${p.id}.webp" width="960" height="600" alt="${p.shot[lang]}" loading="lazy">`
+
+  const book = (p: Project) => `<a class="book" href="#${p.id}" data-id="${p.id}" data-tilt="${p.tilt}" data-tags="${filters.filter((f) => f.has(p)).map((f) => f.id).join(' ')}" draggable="false" ${colours(p)} aria-label="${t.open} ${p.name}. ${p.line[lang]}"><span class="solid">
+      <span class="face spine"><b>${p.name}</b></span><span class="face fore"></span><span class="face head"></span><span class="face foot"></span>
+      <span class="face page"><img data-src="/shots/${p.id}.webp" width="960" height="600" alt=""><b>${p.name}</b><i>${p.line[lang]}</i></span>
+      <span class="face front"><span class="cv">${cover(p)}<span class="sheen"></span></span><span class="inside"></span></span>
+    </span></a>`
+
+  // Every app shows its screen with its own book lying on top. The trailers have their own section.
+  const app = (p: Project) => `<article id="${p.id}" class="app panel-${p.id}" ${panel(p)}>
+    ${detail(p)}
+    <div class="media">${shot(p)}<span class="lying">${cover(p, 'loading="lazy"')}</span></div>
+  </article>`
+
+  const edit = (p: Project) => `<article id="video-${p.id}" class="edit">
+    ${trailer(p)}
+    <h3>${p.name}</h3>
+    <p class="go"><a href="#${p.id}">${t.look}<span class="hide">: ${p.name}</span></a></p>
+  </article>`
+
+  const film = (f: Film) => `<article class="film">
+    ${player(`/shorts/${f.id}`, 'width="480" height="854"', t.clip, f.name[lang])}
+    <h3>${f.name[lang]}</h3>
+    <p>${f.line[lang]}</p>
+  </article>`
+
+  const facts = (list: unknown[][]) => `<dl>${list.map(([name, lines]) => `<div><dt>${name}</dt>${(lines as string[]).map((l) => `<dd>${l}</dd>`).join('')}</div>`).join('')}</dl>`
+
+  const line = (hidden: boolean) => `<ul${hidden ? ' aria-hidden="true"' : ''}>${tools.map((tool) => `<li>${tool}</li>`).join('')}</ul>`
+
+  return `<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${t.title}</title>
+<meta name="description" content="${t.about}">
+<meta name="theme-color" content="#f3f0e8">
+<meta property="og:title" content="${t.title}">
+<meta property="og:description" content="${t.about}">
+<meta property="og:type" content="website">
+<link rel="canonical" href="${site}${lang === 'id' ? '/' : '/en/'}">
+<link rel="alternate" hreflang="id" href="${site}/">
+<link rel="alternate" hreflang="en" href="${site}/en/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/src/main.ts"></script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#tentang">${t.skip}</a>
+<header>
+  <div class="pill name">
+    <details><summary aria-label="${t.profile}"><img src="/photo.webp" width="132" height="132" alt=""></summary><p>${social.map(([name, url]) => `<a href="${url}" ${out}>${name}</a>`).join('')}</p></details>
+    <a href="#atas">Vivaldi Rasyid</a>
+  </div>
+  <nav class="pill" aria-label="${t.nav}">${['tentang', 'isi', 'video', 'animasi'].map((id, i) => `<a href="#${id}">${t.links[i]}</a>`).join('')}</nav>
+  <div class="pill lang" role="group" aria-label="${t.language}">${(['id', 'en'] as const).map((l) => l === lang ? `<b aria-current="true">${l === 'id' ? 'Indonesia' : 'English'}</b>` : `<a href="${other}" lang="${l}" hreflang="${l}">${l === 'id' ? 'Indonesia' : 'English'}</a>`).join('')}</div>
+</header>
+<main>
+<section id="atas" class="hero">
+  <div class="copy">
+    <h1><span>${t.head[0]} <button type="button" id="mini" aria-label="${t.shuffle}"><img src="/covers/${projects[0].id}.webp" width="600" height="796" alt=""></button></span> <span>${t.head[1]}</span></h1>
+    <p class="sub">${t.sub}</p>
+    <a class="cta" href="#isi">${t.cta}</a>
+    <div class="chips" role="group" aria-label="${t.filter}">${filters.map((f) => `<button type="button" data-filter="${f.id}" aria-pressed="${f.id === 'all'}">${f.label[lang]} <span>${projects.filter(f.has).length}</span></button>`).join('')}</div>
+  </div>
+  <div id="stage">${projects.map(book).join('\n    ')}</div>
+  <p class="hints pill">${t.hints}</p>
+  <div class="controls">
+    <button type="button" id="motion" class="pill" data-stop="${t.stop}" data-go="${t.go}" aria-label="${t.stop}">${icon('M7 5v10M13 5v10')}</button>
+    <div class="pill switch" role="group" aria-label="${t.view}"><button type="button" data-view="float" aria-pressed="true">${t.float}</button><button type="button" data-view="tidy" aria-pressed="false">${t.tidy}</button></div>
+  </div>
+  <div id="tip" aria-hidden="true"></div>
+  <p id="toast" role="status" data-thrown="${t.thrown.join('|')}" data-shuffled="${t.shuffled}"></p>
+  <div id="reader" role="dialog" aria-modal="true" aria-label="${t.open}" hidden>
+    <div class="panel" tabindex="-1"></div>
+    <div class="turn"><button type="button" id="prev" aria-label="${t.prev}">${icon('M12.5 4l-6 6 6 6')}</button><button type="button" id="next" aria-label="${t.next}">${icon('M7.5 4l6 6-6 6')}</button></div>
+    <button type="button" id="close" aria-label="${t.close}">${icon('M5 5l10 10M15 5L5 15')}</button>
+  </div>
+</section>
+
+<section class="band" aria-label="${t.tools}"><div>${line(false)}${line(true)}</div></section>
+
+<section id="tentang" class="about">
+  <h2>${t.bio}</h2>
+  <div class="study">
+    ${facts(t.facts.slice(0, 2))}
+    <a class="me" href="${github}" ${out} aria-label="${t.github}"><img src="/avatar.png" width="268" height="438" alt="" loading="lazy"><span>GitHub</span></a>
+  </div>
+  <div class="rest">
+    ${facts(t.facts.slice(2))}
+    <p class="go">${social.map(([name, url]) => `<a href="${url}" ${out}>${name}</a>`).join('')}</p>
+  </div>
+</section>
+
+<section id="isi" class="apps">
+  <h2>${t.contents}</h2>
+  ${projects.map(app).join('\n  ')}
+</section>
+
+<section id="video" class="edits">
+  <h2>${t.videos}</h2>
+  ${projects.filter((p) => p.trailer).map(edit).join('\n  ')}
+</section>
+
+<section id="animasi" class="films">
+  <div class="lead"><h2>${t.films}</h2><p>${t.filmsLead}</p></div>
+  ${films.map(film).join('\n  ')}
+</section>
+</main>
+<footer>
+  <p class="by">${t.colophon} <a href="${social[0][1]}" ${out}>vivaldi-rasyid</a></p>
+  <p>${t.made}</p>
+  <p class="go">${social.map(([name, url]) => `<a href="${url}" ${out}>${name}</a>`).join('')}<a href="#atas">${t.top}</a></p>
+</footer>
+</body>`
+}

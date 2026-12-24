@@ -1,0 +1,22 @@
+{
+  "name": "vivaldi-porto",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3500 --strictPort --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 3500 --strictPort --host 127.0.0.1",
+    "covers": "node scripts/covers.mjs",
+    "test": "node --test tests/unit.test.ts",
+    "test:browser": "vite build --logLevel error && node --test tests/browser.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1"
+  }
+}
