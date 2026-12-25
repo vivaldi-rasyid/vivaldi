@@ -152,12 +152,12 @@ export const films: Film[] = [
 export const adikara = {
   id: 'adikara', name: 'Adikara',
   body: {
-    id: 'Video satu menit untuk Adikara, kompetisi di Fakultas Informatika Telkom University dengan lima bidang lomba. Dunia 3D-nya dibuat di Blender lewat skrip Python.',
-    en: 'A one-minute video for Adikara, a competition at the School of Computing of Telkom University with five fields. Its 3D world is built in Blender with Python scripts.',
+    id: 'Contohnya trailer kompetisi Adikara di Fakultas Informatika Telkom University. Satu menit, dan dunia 3D-nya dibuat di Blender lewat skrip Python.',
+    en: 'This one is for Adikara, a competition at the School of Computing of Telkom University. It lasts a minute, and its 3D world is built in Blender with Python scripts.',
   },
   credit: {
-    id: 'Gayanya mengikuti intro CyberAcme dari game Marathon buatan Bungie.',
-    en: 'Its style follows the CyberAcme intro from Bungie’s game Marathon.',
+    id: 'Terinspirasi dari intro CyberAcme di game Marathon.',
+    en: 'Inspired by the CyberAcme intro from the game Marathon.',
   },
   tech: ['Blender', 'Python', 'FFmpeg'],
 }

@@ -30,7 +30,7 @@ const words = {
     story: 'Cerita di baliknya', behind: 'Di balik', storyTitle: 'Cerita di balik', by: 'oleh Vivaldi Rasyid', nextStory: 'Cerita berikutnya', back: 'Semua aplikasi',
     play: 'Putar trailer', tools: 'Alat yang kupakai', github: 'GitHub Vivaldi Rasyid',
     videos: 'Video edit. <em>Trailer untuk aplikasiku.</em>', look: 'Lihat aplikasinya',
-    event: 'Trailer 3D untuk <em>kompetisi Adikara.</em>',
+    event: 'Aku juga bisa bikin <em>trailer 3D, lho.</em>',
     films: 'Aku juga bikin <em>animasi 3D.</em>', filmsLead: 'Dua cuplikan dari cerita laron buatanku, dirender di Blender.', clip: 'Putar cuplikan', watch: 'Tonton di YouTube',
     colophon: 'Porto ini dibuat oleh', made: 'Bukunya digambar dengan CSS, sampulnya kugambar dari tampilan tiap proyek.', top: 'Kembali ke rak',
     thrown: ['Lemparan bagus.', 'Selalu pulang lagi.', 'Gravitasi tidak wajib.'], shuffled: 'Rak dikocok.',
@@ -62,7 +62,7 @@ const words = {
     story: 'The story behind it', behind: 'Behind', storyTitle: 'The story behind', by: 'by Vivaldi Rasyid', nextStory: 'Next story', back: 'All apps',
     play: 'Play the trailer', tools: 'Tools I use', github: 'GitHub of Vivaldi Rasyid',
     videos: 'Video edits. <em>Trailers for my apps.</em>', look: 'See the app',
-    event: 'A 3D trailer for <em>the Adikara competition.</em>',
+    event: 'I can make <em>3D trailers too.</em>',
     films: 'I also make <em>3D animations.</em>', filmsLead: 'Two clips from my own story about termites, rendered in Blender.', clip: 'Play the clip', watch: 'Watch on YouTube',
     colophon: 'This portfolio is made by', made: 'The books are drawn with CSS. I drew each cover from the project it belongs to.', top: 'Back to the shelf',
     thrown: ['Nice arm.', 'It always comes home.', 'Gravity is optional.'], shuffled: 'Shelf shuffled.',
@@ -229,12 +229,10 @@ ${head(lang, pages[0], t.title, t.about, 'home', t.share)}
 <section id="video" class="edits">
   <h2>${t.videos}</h2>
   ${projects.filter((p) => p.trailer).map(edit).join('\n  ')}
-</section>
-
-<section id="adikara" class="event">
-  <h2>${t.event}</h2>
-  ${player(`/trailers/${adikara.id}`, 'width="1280" height="720"', t.play, adikara.name)}
-  <div><p>${adikara.body[lang]}</p><p>${adikara.credit[lang]}</p><p class="tech">${adikara.tech.join(', ')}</p></div>
+  <article id="adikara" class="event">
+    <div><h3>${t.event}</h3><p>${adikara.body[lang]}</p><p>${adikara.credit[lang]}</p><p class="tech">${adikara.tech.join(', ')}</p></div>
+    ${player(`/trailers/${adikara.id}`, 'width="1280" height="720"', t.play, adikara.name)}
+  </article>
 </section>
 
 <section id="animasi" class="films">

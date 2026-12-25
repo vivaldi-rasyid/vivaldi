@@ -299,7 +299,7 @@ describe('the site', { concurrency: 4 }, () => {
       assert.ok(await page.locator('.panel .main').isVisible())
       await page.click('#close'); await closed(page); await page.waitForTimeout(900)
       await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await check('bottom')
-      const touched = await page.evaluate(() => [...document.querySelectorAll('.app, .event, .films, .contact')].flatMap((box) => {
+      const touched = await page.evaluate(() => [...document.querySelectorAll('.app, .films, .contact')].flatMap((box) => {
         const round = getComputedStyle(box, '::before'), r = parseFloat(round.width) / 2, at = box.getBoundingClientRect()
         const x = at.left + parseFloat(round.left) + r, y = at.top + parseFloat(round.top) + r
         const words = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), hit = []

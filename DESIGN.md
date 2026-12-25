@@ -14,11 +14,10 @@ A project is a book. The first screen is a shelf without gravity. Below it, each
 2. **Moving line**: the tools. It stops while pointed at, and with the pause button.
 3. **About**: one large sentence, a yellow card with the university and the avatar, a white card with the rest, and the certificates.
 4. **Apps**: the four that can be tried are wide. The two without a demo share a row.
-5. **Video edits**: the four trailers, two by two.
-6. **Adikara**: the 3D trailer for a competition, on its own wide red panel, because it is neither an app nor one of my stories.
-7. **Animations**: the one dark panel, so the two clips stand out. The channel is not named.
-8. **Contact**: what I am open to and the email address, in the yellow and red of the first card.
-9. **Credit**, small, because the contact above it is the last thing to remember.
+5. **Video edits**: the four trailers, two by two. Under them a red card with the 3D trailer for the Adikara competition, its picture as large as theirs.
+6. **Animations**: the one dark panel, so the two clips stand out. The channel is not named.
+7. **Contact**: what I am open to and the email address, in the yellow and red of the first card.
+8. **Credit**, small, because the contact above it is the last thing to remember.
 
 Five apps also have a page with the story behind them: an opening in the colours of the book, then each heading beside its text, so it can be skimmed by the headings. One table per story, in the same colours, shows the one thing that is hard to say in a sentence. Every story ends with what is missing. No script runs there.
 
