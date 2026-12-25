@@ -174,8 +174,8 @@ export const stories: Story[] = [
   {
     id: 'talang',
     lead: {
-      id: 'Talang adalah saluran air di tepi atap. Aplikasinya bekerja mirip: uang yang masuk langsung dialirkan ke tiga tangki, yaitu pajak, upah, dan yang boleh dipakai pemilik.',
-      en: 'Talang is Indonesian for a roof gutter. The app works like one: money that comes in is led straight into three tanks, for tax, for wages, and for what the owner may spend.',
+      id: 'Talang adalah saluran air di tepi atap. Aplikasinya bekerja mirip: uang yang masuk langsung dialirkan ke tiga tempat: pajak, gaji tukang, dan sisanya untuk usaha.',
+      en: 'Talang is Indonesian for a roof gutter. The app works like one: money that comes in is led straight to three places: tax, wages, and the rest for the business.',
     },
     parts: [
       {
@@ -193,9 +193,9 @@ export const stories: Story[] = [
         sheet: {
           name: { id: 'Contoh catatan untuk pembayaran 1.100', en: 'Example of the entry for a payment of 1,100' },
           rows: [
-            [{ id: 'Tangki pajak', en: 'Tax tank' }, same('debit 100')],
-            [{ id: 'Tangki upah', en: 'Wages tank' }, same('debit 400')],
-            [{ id: 'Tangki pemilik', en: 'Owner tank' }, same('debit 600')],
+            [{ id: 'Uang pajak', en: 'Tax money' }, same('debit 100')],
+            [{ id: 'Uang gaji', en: 'Wages money' }, same('debit 400')],
+            [{ id: 'Sisa', en: 'The rest' }, same('debit 600')],
             [{ id: 'Tagihan pelanggan', en: 'Owed by the customer' }, { id: 'kredit 1.100', en: 'credit 1,100' }],
           ],
         },
@@ -223,11 +223,11 @@ export const stories: Story[] = [
         ],
       },
       {
-        head: { id: 'Tangki tidak bisa minus', en: 'A tank cannot go below zero' },
+        head: { id: 'Uang gaji tidak bisa minus', en: 'The wages money cannot go below zero' },
         text: [
           {
-            id: 'Upah hanya bisa dibayar kalau isi tangkinya cukup. Pengecekannya ada di kode, dan aturan di MongoDB menolak lagi kalau kode itu salah.',
-            en: 'Crew can only be paid when there is enough in the tank. The code checks it, and a rule in MongoDB refuses it again if that code is wrong.',
+            id: 'Gaji hanya bisa dibayar kalau uang gajinya cukup. Pengecekannya ada di kode, dan aturan di MongoDB menolak lagi kalau kode itu salah.',
+            en: 'Crew can only be paid when there is enough wages money. The code checks it, and a rule in MongoDB refuses it again if that code is wrong.',
           },
         ],
       },

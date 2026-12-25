@@ -55,10 +55,10 @@ export const projects: Project[] = [
   },
   {
     id: 'talang', name: 'Talang', cover: '#e9eaef', spine: '#14161f', end: '#ffbf1f', panel: ['#ffbf1f', '#14161f', '#14161f', '#a58be0'], tilt: -9,
-    line: { id: 'Mengurus tagihan dan upah kru untuk usaha jasa kecil.', en: 'Does invoices and crew pay for small trade businesses.' },
+    line: { id: 'Mengurus tagihan dan gaji untuk usaha tukang, misalnya pipa air atau listrik.', en: 'Does invoices and wages for small trade businesses, like plumbers or electricians.' },
     body: {
-      id: 'Setiap pembayaran yang masuk langsung dipisah: pajak, upah, dan yang benar-benar milikmu. Semuanya dicatat dengan pembukuan berpasangan.',
-      en: 'Every payment is split as it lands: tax, wages, and what is really yours. All of it is kept on a double-entry ledger.',
+      id: 'Setiap pembayaran pelanggan langsung dipisah: pajak, gaji tukang, dan sisanya untuk usaha. Pemilik usaha menentukan persennya. Semuanya dicatat dengan pembukuan berpasangan.',
+      en: 'Every payment is split as it lands: tax, wages, and the rest for the business. The owner sets the percentages. All of it is kept on a double-entry ledger.',
     },
     tech: ['MongoDB', 'Express', 'React', 'Node.js', 'TypeScript', 'Docker'],
     demo: 'https://talangporto.vercel.app', code: code('talang'),
