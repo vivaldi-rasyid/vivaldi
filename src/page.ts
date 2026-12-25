@@ -4,7 +4,7 @@ import { address, stories, type Part } from './stories.ts'
 
 const words = {
   id: {
-    title: 'Vivaldi Rasyid, pembuat aplikasi web',
+    title: 'vivaldi-rasyid portofolio',
     about: 'Porto Vivaldi Rasyid, mahasiswa S1 Informatika Telkom University. Tujuh aplikasi jadi tujuh buku yang bisa diambil, dilempar, dan dibuka.',
     skip: 'Lewati rak buku', profile: 'Foto Vivaldi: pilih LinkedIn, Instagram, atau email', nav: 'Isi halaman', links: ['Tentang aku', 'Aplikasi', 'Video edit', 'Animasi'], language: 'Bahasa',
     head: ['Dari database', 'sampai tombolnya.'], sub: 'Aku membangun aplikasi web. Tiap buku di sini satu proyek: ambil, lempar, atau buka.',
@@ -25,7 +25,7 @@ const words = {
       ]],
     ],
     available: 'Terbuka untuk magang, <em>proyek, dan freelance.</em>', certificates: 'Sertifikat',
-    share: 'Dari database sampai tombolnya. Tujuh buku proyek Vivaldi Rasyid',
+    share: 'vivaldi-rasyid portofolio. Karakter Vivaldi berhoodie hijau di antara buku-buku proyeknya',
     contents: 'Tujuh aplikasi. <em>Empat bisa langsung dicoba.</em>', visit: 'Buka', code: 'Kode',
     story: 'Cerita di baliknya', behind: 'Di balik', storyTitle: 'Cerita di balik', by: 'oleh Vivaldi Rasyid', nextStory: 'Cerita berikutnya', back: 'Semua aplikasi',
     play: 'Putar trailer', tools: 'Alat yang kupakai', github: 'GitHub Vivaldi Rasyid',
@@ -35,7 +35,7 @@ const words = {
     thrown: ['Lemparan bagus.', 'Selalu pulang lagi.', 'Gravitasi tidak wajib.'], shuffled: 'Rak dikocok.',
   },
   en: {
-    title: 'Vivaldi Rasyid, web app maker',
+    title: 'vivaldi-rasyid portfolio',
     about: 'The portfolio of Vivaldi Rasyid, Informatics student at Telkom University. Seven apps as seven books you can pick up, throw and open.',
     skip: 'Skip the books', profile: 'Photo of Vivaldi: choose LinkedIn, Instagram or email', nav: 'On this page', links: ['About me', 'Apps', 'Video edits', 'Animations'], language: 'Language',
     head: ['From the database', 'up to the buttons.'], sub: 'I build web apps. Every book here is one project: pick it up, throw it, or open it.',
@@ -56,7 +56,7 @@ const words = {
       ]],
     ],
     available: 'Open to internships, <em>projects and freelance work.</em>', certificates: 'Certificates',
-    share: 'From the database up to the buttons. Seven project books by Vivaldi Rasyid',
+    share: 'vivaldi-rasyid portfolio. Vivaldi as a character in a green hoodie, among the project books',
     contents: 'Seven apps. <em>Four you can try right now.</em>', visit: 'Open', code: 'Code',
     story: 'The story behind it', behind: 'Behind', storyTitle: 'The story behind', by: 'by Vivaldi Rasyid', nextStory: 'Next story', back: 'All apps',
     play: 'Play the trailer', tools: 'Tools I use', github: 'GitHub of Vivaldi Rasyid',
@@ -89,7 +89,7 @@ const head = (lang: Lang, page: Record<Lang, string>, title: string, about: stri
 <meta property="og:description" content="${about}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${site}${page[lang]}">
-<meta property="og:site_name" content="Vivaldi Rasyid">
+<meta property="og:site_name" content="vivaldi-rasyid">
 <meta property="og:locale" content="${lang === 'id' ? 'id_ID' : 'en_US'}">
 <meta property="og:image" content="${site}/share/${picture}-${lang}.jpg">
 <meta property="og:image:type" content="image/jpeg">

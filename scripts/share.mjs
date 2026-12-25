@@ -12,15 +12,23 @@ const book = (id, x, y, width, turn) => `<img src="data:image/webp;base64,${b64(
 const page = (back, text, inside) => `<style>${font}*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;position:relative;background:${back};color:${text};font:600 34px/1.25 T;letter-spacing:-.02em}h1{font-size:112px;line-height:.98;letter-spacing:-.055em;font-weight:600}</style>${inside}`
 
 const words = {
-  id: { head: 'Dari database<br>sampai tombolnya.', behind: 'Di balik', by: 'Cerita oleh Vivaldi Rasyid' },
-  en: { head: 'From the database<br>up to the buttons.', behind: 'Behind', by: 'A story by Vivaldi Rasyid' },
+  id: { home: 'portofolio', behind: 'Di balik', by: 'Cerita oleh Vivaldi Rasyid' },
+  en: { home: 'portfolio', behind: 'Behind', by: 'A story by Vivaldi Rasyid' },
 }
-// The words stay in the middle, because some apps cut the picture to a square.
-const shelf = [['takar', 22, -70, 196, -9], ['myruang', 262, -148, 186, 7], ['samurai', 742, -152, 186, -7], ['sepuh', 984, -62, 196, 8], ['rangkap', 26, 372, 196, 8], ['talang', 276, 494, 186, -7], ['ketuk', 738, 494, 186, 7]]
+// The owner's picture. Its Sepuh book was misspelled, so the name is drawn again as on the real cover.
+const cover = `<svg viewBox="0 75 2000 1050" width="1200" height="630" style="position:absolute;inset:0">
+  <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+  <image href="data:image/jpeg;base64,${b64('art/cover.jpg')}" width="2000" height="1125"/>
+  <g transform="translate(1510 326.7) rotate(-14.6) scale(.289) translate(-82 -318)">
+    <path d="M150 60h388v206H150z" fill="#d1eae4" filter="url(#soft)"/>
+    <g transform="translate(26 44) scale(.9)"><text x="58" y="190" font-family="Segoe UI" font-weight="600" font-size="172" letter-spacing="-6" fill="#12312f">Sepu</text>
+    <path d="M462 64v126M462 128h62v62" fill="none" stroke="#00756a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g></svg>`
+// The words and the boy stay in the middle, because some apps cut the picture to a square.
 const pictures = {}
 for (const lang of ['id', 'en']) {
   const t = words[lang]
-  pictures[`home-${lang}`] = page('#f3f0e8', '#17181a', `${shelf.map((b) => book(...b)).join('')}<div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center"><h1 style="font-size:78px;line-height:1.02;font-weight:500">${t.head}</h1><p style="margin-top:24px">Vivaldi Rasyid</p></div>`)
+  pictures[`home-${lang}`] = page('#f3f0e8', '#17181a', `${cover}<h1 style="position:absolute;left:0;right:0;top:56px;text-align:center;font-size:88px">vivaldi-rasyid<br><span style="color:#1c6e57">${t.home}</span></h1>`)
   for (const { id } of stories) {
     const p = projects.find((one) => one.id === id), [back, text, second, round] = p.panel
     pictures[`${id}-${lang}`] = page(back, text, `<i style="position:absolute;right:-120px;bottom:-190px;width:480px;height:480px;border-radius:50%;background:${round}"></i>${book(id, 796, 86, 328, 6)}<div style="position:absolute;left:76px;top:0;bottom:0;display:grid;align-content:center"><p style="font-size:58px;letter-spacing:-.045em">${t.behind}</p><h1 style="font-size:168px;color:${second}">${p.name}</h1><p style="margin-top:34px">${t.by}</p></div>`)
