@@ -148,5 +148,19 @@ export const films: Film[] = [
   },
 ]
 
+/** A 3D trailer for somebody else's event, so it stands apart from my apps and my own films. Files: public/trailers/adikara. */
+export const adikara = {
+  id: 'adikara', name: 'Adikara',
+  body: {
+    id: 'Video satu menit untuk Adikara, kompetisi di Fakultas Informatika Telkom University dengan lima bidang lomba. Dunia 3D-nya dibuat di Blender lewat skrip Python.',
+    en: 'A one-minute video for Adikara, a competition at the School of Computing of Telkom University with five fields. Its 3D world is built in Blender with Python scripts.',
+  },
+  credit: {
+    id: 'Gayanya mengikuti intro CyberAcme dari game Marathon buatan Bungie.',
+    en: 'Its style follows the CyberAcme intro from Bungie’s game Marathon.',
+  },
+  tech: ['Blender', 'Python', 'FFmpeg'],
+}
+
 /** The moving line of tools. */
 export const tools = ['Next.js', 'React', 'Vue', 'SvelteKit', 'Flutter', 'TypeScript', 'Python', 'Go', 'C++', 'Node.js', 'Express', 'FastAPI', 'PostgreSQL', 'MySQL', 'MongoDB', 'Docker', 'Figma', 'Blender', 'CapCut']

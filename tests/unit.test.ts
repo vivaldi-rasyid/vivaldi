@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { test } from 'node:test'
 import { clear, KEYS, lanes, ring, spring, type Pose } from '../src/orbit.ts'
-import { films, filters, projects } from '../src/projects.ts'
+import { adikara, films, filters, projects } from '../src/projects.ts'
 import { certificates } from '../src/certificates.ts'
 import { pages, render, renderStory, site } from '../src/page.ts'
 import { address, stories } from '../src/stories.ts'
@@ -61,7 +61,7 @@ test('every project has its images, a real address and text in both languages', 
 })
 
 test('every trailer and animation has a video and a still', () => {
-  const files = [...projects.filter((p) => p.trailer).map((p) => `trailers/${p.id}`), ...films.map((f) => `shorts/${f.id}`)]
+  const files = [...projects.filter((p) => p.trailer).map((p) => `trailers/${p.id}`), ...films.map((f) => `shorts/${f.id}`), `trailers/${adikara.id}`]
   for (const file of files) for (const type of ['mp4', 'webp']) assert.ok(fs.existsSync(new URL(`../public/${file}.${type}`, import.meta.url)), `${file}.${type}`)
 })
 

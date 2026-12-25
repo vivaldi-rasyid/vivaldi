@@ -299,7 +299,7 @@ describe('the site', { concurrency: 4 }, () => {
       assert.ok(await page.locator('.panel .main').isVisible())
       await page.click('#close'); await closed(page); await page.waitForTimeout(900)
       await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await check('bottom')
-      const touched = await page.evaluate(() => [...document.querySelectorAll('.app, .films, .contact')].flatMap((box) => {
+      const touched = await page.evaluate(() => [...document.querySelectorAll('.app, .event, .films, .contact')].flatMap((box) => {
         const round = getComputedStyle(box, '::before'), r = parseFloat(round.width) / 2, at = box.getBoundingClientRect()
         const x = at.left + parseFloat(round.left) + r, y = at.top + parseFloat(round.top) + r
         const words = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), hit = []
@@ -344,11 +344,14 @@ describe('the site', { concurrency: 4 }, () => {
 
   test('trailers wait for a press, play on the page and in the open book', async () => {
     const page = await visit()
-    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('video')].map((v) => v.preload)), Array(6).fill('none'))
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('video')].map((v) => v.preload)), Array(7).fill('none'))
     assert.ok(await page.evaluate(() => performance.getEntriesByType('resource').every((r) => !r.name.endsWith('.mp4'))), 'no video is fetched before a press')
     await page.click('#video-ketuk .player button')
     await page.waitForFunction(() => document.querySelector('#video-ketuk video').currentTime > 0.2)
     assert.ok(await page.evaluate(() => document.querySelector('#video-ketuk video').controls))
+    await page.click('#adikara .player button')
+    await page.waitForFunction(() => document.querySelector('#adikara video').currentTime > 0.2 && document.querySelector('#video-ketuk video').paused)
+    await page.evaluate(() => document.querySelector('#adikara video').pause())
     await page.evaluate(() => { document.querySelector('#video-ketuk video').pause(); document.querySelector('[data-id=samurai]').click() })
     await page.click('.panel .go button')
     await page.waitForFunction(() => document.querySelector('.panel video').currentTime > 0.2)
