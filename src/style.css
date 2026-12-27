@@ -156,7 +156,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 @keyframes band { to { transform: translateX(-50%); } }
 
 /* Below the shelf: very large two-colour headings, and panels with one round shape cut off by a corner */
-:is(.about, .apps, .edits, .films, .contact) h2 { font-size: clamp(40px, 6vw, 88px); font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+:is(.about, .apps, .edits, .films, .game, .contact) h2 { font-size: clamp(40px, 6vw, 88px); font-weight: 600; letter-spacing: -.05em; line-height: 1; }
 em { font-style: normal; color: var(--green); }
 .about, .apps, .edits { --side: clamp(12px, 1.4vw, 20px); padding: clamp(72px, 9vw, 132px) var(--side) 0; }
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 20px; max-width: 1320px; margin: 0 auto; }
@@ -205,7 +205,7 @@ video { display: block; max-width: 100%; height: auto; background: var(--ink); }
 .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .apps > h2 { grid-column: 1 / -1; max-width: 1280px; width: 100%; margin: 0 auto clamp(24px, 3vw, 44px); }
 .app { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: clamp(32px, 5vw, 84px); padding: clamp(48px, 6.4vw, 100px) clamp(24px, 6vw, 100px); border-radius: 48px; overflow: hidden; background: var(--panel); color: var(--text); scroll-margin-top: 20px; }
-:is(.app, .event, .films) :focus-visible { outline-color: currentColor; }
+:is(.app, .event, .game) :focus-visible { outline-color: currentColor; }
 .app::before { content: ''; position: absolute; right: -110px; bottom: -130px; width: 330px; aspect-ratio: 1; border-radius: 50%; background: var(--round); }
 .app > * { position: relative; z-index: 1; }
 .app h3 { margin-bottom: 18px; color: var(--second); font-size: clamp(54px, 7.6vw, 116px); font-weight: 600; letter-spacing: -.055em; line-height: .92; }
@@ -236,7 +236,7 @@ video { display: block; max-width: 100%; height: auto; background: var(--ink); }
 :is(.panel-myruang, .panel-samurai)::before { width: 230px; right: -80px; bottom: -100px; }
 
 /* Video edits: two by two */
-.edits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(20px, 2.6vw, 40px); max-width: 1320px; margin: 0 auto; padding-bottom: clamp(72px, 9vw, 132px); }
+.edits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(20px, 2.6vw, 40px); max-width: 1320px; margin: 0 auto; padding-bottom: 44px; }
 .edits h2 { grid-column: 1 / -1; margin-bottom: clamp(0px, 1vw, 16px); }
 .edit { scroll-margin-top: 20px; }
 .edit .player { border: 7px solid #fff; border-radius: 26px; background: #fff; }
@@ -252,16 +252,26 @@ video { display: block; max-width: 100%; height: auto; background: var(--ink); }
 .event .tech { font-weight: 600; }
 .event .player { border-radius: 19px; }
 
-.films { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); gap: 40px clamp(24px, 3.4vw, 52px); margin: 0 clamp(12px, 1.4vw, 20px); padding: clamp(56px, 7vw, 110px) clamp(24px, 6vw, 100px); border-radius: 48px; overflow: hidden; background: var(--ink); color: #fff; --text: #fff; --panel: var(--ink); }
-.films::before { content: ''; position: absolute; left: -130px; bottom: -150px; width: 400px; aspect-ratio: 1; border-radius: 50%; background: var(--green); }
-.films > * { position: relative; z-index: 1; }
-.films em { color: var(--yellow); }
-.films h2 { font-size: clamp(40px, 5vw, 76px); }
-.lead p { max-width: 20em; margin-top: 20px; font-size: 20px; }
-.film .player { border: 6px solid #fff; border-radius: 28px; rotate: -2deg; background: #fff; }
-.film .player video { border-radius: 22px; }
-.film + .film .player { rotate: 2deg; }
-.film h3 { margin: 28px 0 8px; font-size: 27px; font-weight: 600; }
+/* My animations: a small light card, as wide as the one for Adikara */
+.films { display: grid; grid-template-columns: minmax(0, .8fr) repeat(2, minmax(0, 1fr)); align-items: center; gap: 24px clamp(20px, 2.6vw, 36px); width: calc(100% - 2 * clamp(12px, 1.4vw, 20px)); max-width: 1280px; margin: 0 auto; padding: clamp(18px, 1.8vw, 26px); border-radius: 32px; background: var(--page); }
+.films h2 { font-size: clamp(27px, 2.7vw, 38px); letter-spacing: -.04em; line-height: 1.08; }
+.lead { padding-left: clamp(0px, 1vw, 14px); }
+.lead p { max-width: 20em; margin-top: 14px; }
+.film { display: grid; grid-template-columns: 168px minmax(0, 1fr); align-items: center; gap: 18px; }
+.film .player { border-radius: 19px; }
+.film .player button { bottom: 12px; min-height: 44px; padding: 0 14px; font-size: 16px; }
+.film h3 { margin-bottom: 8px; font-size: 21px; font-weight: 600; letter-spacing: -.03em; line-height: 1.12; }
+.film p { font-size: 17px; line-height: 1.45; }
+
+/* My game, in the ink, cream, yellow and blue of its own screens */
+.game { --panel: #1b2230; --text: #fff6e3; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: clamp(32px, 5vw, 84px); margin: clamp(56px, 7vw, 100px) clamp(12px, 1.4vw, 20px) 0; padding: clamp(48px, 6.4vw, 100px) clamp(24px, 6vw, 100px); border-radius: 48px; overflow: hidden; background: var(--panel); color: var(--text); }
+.game::before { content: ''; position: absolute; right: -110px; bottom: -130px; width: 330px; aspect-ratio: 1; border-radius: 50%; background: #2b54c4; }
+.game > * { position: relative; z-index: 1; }
+.game h2 { margin-bottom: 18px; color: #ffc62e; font-size: clamp(54px, 7.6vw, 116px); letter-spacing: -.055em; line-height: .92; }
+.game .line { margin-bottom: 16px; font-size: clamp(22px, 1.9vw, 28px); font-weight: 600; line-height: 1.22; }
+.game .tech { font-weight: 600; }
+.game .player { border: 7px solid #fff; border-radius: 26px; background: #fff; }
+.game .player video { border-radius: 19px; }
 
 /* The story of one app: an opening in its own colours, then a heading beside its text */
 .opening { margin: 76px clamp(12px, 1.4vw, 20px) 0; grid-template-columns: minmax(0, 1fr) minmax(150px, 24%); }
@@ -311,9 +321,12 @@ html:not(.js) #stage { --w: 150px; position: static; display: flex; flex-wrap: w
 html:not(.js) .book { position: relative; cursor: pointer; }
 
 @media (max-width: 900px) { nav.pill > a { padding: 0 8px; } }
-@media (max-width: 900px) {
+nav.pill span { white-space: pre; }
+@media (max-width: 1100px) {
   .films { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lead { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
   .about, .apps, .edits, .proof, .part { grid-template-columns: minmax(0, 1fr); }
   .proof { grid-template-rows: none; }
   .proof div:last-child { grid-area: auto; }
@@ -326,7 +339,10 @@ html:not(.js) .book { position: relative; cursor: pointer; }
   .panel-ketuk:nth-of-type(n)::before { right: auto; left: -74px; bottom: auto; top: -84px; }
   .contact { border-radius: 32px; padding: 48px 24px 96px; }
   .contact::before { width: 170px; right: -80px; bottom: -90px; }
-  .films::before { width: 200px; left: auto; right: -100px; bottom: -120px; }
+  .game { grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 28px 24px 72px; border-radius: 32px; }
+  .game .player { order: -1; }
+  .game::before { width: 150px; right: -74px; bottom: -84px; }
+  .game h2 { font-size: clamp(52px, 13vw, 92px); }
   .app h3 { font-size: clamp(52px, 13vw, 92px); }
   .opening { padding-bottom: 60px; }
   .opening > img { order: -1; width: 128px; margin: 6px 0 0 4px; }
@@ -335,7 +351,7 @@ html:not(.js) .book { position: relative; cursor: pointer; }
   .panel-talang .media { width: 100%; height: auto; }
   .panel-talang .shot { border-bottom: 7px solid #fff; }
   .panel-talang .lying { left: -2%; bottom: -12%; width: 25%; }
-  .films { border-radius: 32px; padding: 48px 24px 104px; }
+  .films { border-radius: 26px; }
   .event { gap: 22px; border-radius: 26px; }
 }
 @media (max-width: 759px) {
@@ -363,8 +379,10 @@ html:not(.js) .book { position: relative; cursor: pointer; }
   .turn { left: auto; right: 16px; bottom: 16px; }
   #close { left: 14px; top: 12px; }
 }
-@media (max-width: 520px) { .films { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 370px) { header { inset: 12px 8px auto; gap: 8px 4px; } nav.pill { font-size: 14px; } nav.pill > a { padding: 0 4px; } .app:nth-of-type(n)::before { width: 110px; right: -52px; bottom: -60px; } .panel-ketuk:nth-of-type(n)::before { left: -52px; top: -60px; } .pill { font-size: 14px; } .name > a { padding: 0 4px 0 2px; } .lang > a, .lang > b { padding: 0 5px; } }
+/* Five links in one row: the second word of a link goes first. */
+@media (max-width: 540px) { nav.pill { font-size: 15px; } nav.pill > a { padding: 0 1.1vw; } nav.pill span { display: none; } }
+@media (max-width: 720px) { .films { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 370px) { header { inset: 12px 8px auto; gap: 8px 4px; } nav.pill { font-size: 14px; } nav.pill > a { padding: 0 3px; } .app:nth-of-type(n)::before { width: 110px; right: -52px; bottom: -60px; } .panel-ketuk:nth-of-type(n)::before { left: -52px; top: -60px; } .pill { font-size: 14px; } .name > a { padding: 0 4px 0 2px; } .lang > a, .lang > b { padding: 0 5px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition: none !important; animation: none !important; }

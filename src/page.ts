@@ -1,12 +1,12 @@
 import { certificates, month } from './certificates.ts'
-import { adikara, films, filters, projects, tools, type Film, type Lang, type Project } from './projects.ts'
+import { adikara, films, filters, game, projects, tools, type Film, type Lang, type Project } from './projects.ts'
 import { address, stories, type Part } from './stories.ts'
 
 const words = {
   id: {
     title: 'vivaldi-rasyid portofolio',
     about: 'Porto Vivaldi Rasyid, mahasiswa S1 Informatika Telkom University. Tujuh aplikasi jadi tujuh buku yang bisa diambil, dilempar, dan dibuka.',
-    skip: 'Lewati rak buku', profile: 'Foto Vivaldi: pilih LinkedIn, Instagram, atau email', nav: 'Isi halaman', links: ['Tentang aku', 'Aplikasi', 'Video edit', 'Animasi'], language: 'Bahasa',
+    skip: 'Lewati rak buku', profile: 'Foto Vivaldi: pilih LinkedIn, Instagram, atau email', nav: 'Isi halaman', links: ['Tentang<span> aku</span>', 'Aplikasi', 'Video<span> edit</span>', 'Animasi', 'Game'], language: 'Bahasa',
     head: ['Dari database', 'sampai tombolnya.'], sub: 'Aku membangun aplikasi web. Tiap buku di sini satu proyek: ambil, lempar, atau buka.',
     cta: 'Lihat semua aplikasi', filter: 'Saring buku', shuffle: 'Kocok rak', hints: 'Seret untuk melempar. Klik untuk membuka.',
     view: 'Susunan buku', float: 'Melayang', tidy: 'Rapi', stop: 'Hentikan gerakan', go: 'Jalankan gerakan',
@@ -31,14 +31,14 @@ const words = {
     play: 'Putar trailer', tools: 'Alat yang kupakai', github: 'GitHub Vivaldi Rasyid',
     videos: 'Video edit. <em>Trailer untuk aplikasiku.</em>', look: 'Lihat aplikasinya',
     event: 'Aku juga bisa bikin <em>trailer 3D, lho.</em>',
-    films: 'Aku juga bikin <em>animasi 3D.</em>', filmsLead: 'Dua cuplikan dari cerita laron buatanku, dirender di Blender.', clip: 'Putar cuplikan', watch: 'Tonton di YouTube',
+    films: 'Aku juga bikin <em>animasi 3D.</em>', filmsLead: 'Dua cuplikan dari cerita laron buatanku, dirender di Blender.', clip: 'Putar cuplikan', playGame: 'Mainkan', watch: 'Tonton di YouTube',
     colophon: 'Porto ini dibuat oleh', made: 'Bukunya digambar dengan CSS, sampulnya kugambar dari tampilan tiap proyek.', top: 'Kembali ke rak',
     thrown: ['Lemparan bagus.', 'Selalu pulang lagi.', 'Gravitasi tidak wajib.'], shuffled: 'Rak dikocok.',
   },
   en: {
     title: 'vivaldi-rasyid portfolio',
     about: 'The portfolio of Vivaldi Rasyid, Informatics student at Telkom University. Seven apps as seven books you can pick up, throw and open.',
-    skip: 'Skip the books', profile: 'Photo of Vivaldi: choose LinkedIn, Instagram or email', nav: 'On this page', links: ['About me', 'Apps', 'Video edits', 'Animations'], language: 'Language',
+    skip: 'Skip the books', profile: 'Photo of Vivaldi: choose LinkedIn, Instagram or email', nav: 'On this page', links: ['About<span> me</span>', 'Apps', 'Video<span> edits</span>', 'Animations', 'Game'], language: 'Language',
     head: ['From the database', 'up to the buttons.'], sub: 'I build web apps. Every book here is one project: pick it up, throw it, or open it.',
     cta: 'See all apps', filter: 'Filter the books', shuffle: 'Shuffle the shelf', hints: 'Drag to throw. Click to open.',
     view: 'Arrange the books', float: 'Floating', tidy: 'Tidy', stop: 'Stop the motion', go: 'Start the motion',
@@ -63,7 +63,7 @@ const words = {
     play: 'Play the trailer', tools: 'Tools I use', github: 'GitHub of Vivaldi Rasyid',
     videos: 'Video edits. <em>Trailers for my apps.</em>', look: 'See the app',
     event: 'I can make <em>3D trailers too.</em>',
-    films: 'I also make <em>3D animations.</em>', filmsLead: 'Two clips from my own story about termites, rendered in Blender.', clip: 'Play the clip', watch: 'Watch on YouTube',
+    films: 'I also make <em>3D animations.</em>', filmsLead: 'Two clips from my own story about termites, rendered in Blender.', clip: 'Play the clip', playGame: 'Play', watch: 'Watch on YouTube',
     colophon: 'This portfolio is made by', made: 'The books are drawn with CSS. I drew each cover from the project it belongs to.', top: 'Back to the shelf',
     thrown: ['Nice arm.', 'It always comes home.', 'Gravity is optional.'], shuffled: 'Shelf shuffled.',
   },
@@ -157,8 +157,8 @@ export function render(lang: Lang): string {
 
   const film = (f: Film) => `<article class="film">
     ${player(`/shorts/${f.id}`, 'width="480" height="854"', t.clip, f.name[lang])}
-    <h3>${f.name[lang]}</h3>
-    <p>${f.line[lang]}</p>${f.youtube ? `\n    <p class="go"><a href="${f.youtube}" ${out}>${t.watch}</a></p>` : ''}
+    <div><h3>${f.name[lang]}</h3>
+    <p>${f.line[lang]}</p>${f.youtube ? `\n    <p class="go"><a href="${f.youtube}" ${out}>${t.watch}</a></p>` : ''}</div>
   </article>`
 
   const facts = (list: unknown[][]) => `<dl>${list.map(([name, lines]) => `<div><dt>${name}</dt>${(lines as string[]).map((l) => `<dd>${l}</dd>`).join('')}</div>`).join('')}</dl>`
@@ -178,7 +178,7 @@ ${head(lang, pages[0], t.title, t.about, 'home', t.share)}
     <details><summary aria-label="${t.profile}"><img src="/photo.webp" width="132" height="132" alt=""></summary><p>${social.map(([name, url]) => `<a href="${url}" ${out}>${name}</a>`).join('')}<a href="mailto:${email}">Email</a></p></details>
     <a href="#atas">Vivaldi Rasyid</a>
   </div>
-  <nav class="pill" aria-label="${t.nav}">${['tentang', 'isi', 'video', 'animasi'].map((id, i) => `<a href="#${id}">${t.links[i]}</a>`).join('')}</nav>
+  <nav class="pill" aria-label="${t.nav}">${['tentang', 'isi', 'video', 'animasi', 'game'].map((id, i) => `<a href="#${id}">${t.links[i]}</a>`).join('')}</nav>
   ${languages(lang, pages[0])}
 </header>
 <main>
@@ -238,6 +238,17 @@ ${head(lang, pages[0], t.title, t.about, 'home', t.share)}
 <section id="animasi" class="films">
   <div class="lead"><h2>${t.films}</h2><p>${t.filmsLead}</p></div>
   ${films.map(film).join('\n  ')}
+</section>
+
+<section id="game" class="game">
+  <div class="detail">
+    <h2>${game.name}</h2>
+    <p class="line">${game.line[lang]}</p>
+    <p>${game.body[lang]}</p>
+    <p class="tech">${game.tech.join(', ')}</p>
+    <p class="go"><a class="main" href="${game.demo}" ${out}>${t.playGame} ${game.name}</a></p>
+  </div>
+  ${player(`/trailers/${game.id}`, 'width="1280" height="720"', t.play, game.name)}
 </section>
 ${ending(lang, `<p>${t.made}</p>
   <p class="go"><a href="#atas">${t.top}</a></p>`)}

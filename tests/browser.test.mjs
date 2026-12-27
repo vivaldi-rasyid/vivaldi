@@ -107,11 +107,11 @@ describe('the site', { concurrency: 4 }, () => {
     await done(page)
   })
 
-  test('the menu leads to all four parts, on a phone too', async () => {
+  test('the menu leads to all five parts, on a phone too', async () => {
     for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
       const page = await visit({ viewport })
-      assert.deepEqual(await page.locator('nav.pill a').allTextContents(), ['Tentang aku', 'Aplikasi', 'Video edit', 'Animasi'])
-      for (const part of ['tentang', 'isi', 'video', 'animasi']) {
+      assert.deepEqual(await page.locator('nav.pill a').allTextContents(), ['Tentang aku', 'Aplikasi', 'Video edit', 'Animasi', 'Game'])
+      for (const part of ['tentang', 'isi', 'video', 'animasi', 'game']) {
         await page.evaluate(() => scrollTo(0, 0))
         await page.click(`nav.pill a[href="#${part}"]`)
         await page.waitForFunction((id) => Math.abs(document.getElementById(id).getBoundingClientRect().top) < 40, part)
@@ -299,7 +299,7 @@ describe('the site', { concurrency: 4 }, () => {
       assert.ok(await page.locator('.panel .main').isVisible())
       await page.click('#close'); await closed(page); await page.waitForTimeout(900)
       await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await check('bottom')
-      const touched = await page.evaluate(() => [...document.querySelectorAll('.app, .films, .contact')].flatMap((box) => {
+      const touched = await page.evaluate(() => [...document.querySelectorAll('.app, .game, .contact')].flatMap((box) => {
         const round = getComputedStyle(box, '::before'), r = parseFloat(round.width) / 2, at = box.getBoundingClientRect()
         const x = at.left + parseFloat(round.left) + r, y = at.top + parseFloat(round.top) + r
         const words = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), hit = []
@@ -344,7 +344,7 @@ describe('the site', { concurrency: 4 }, () => {
 
   test('trailers wait for a press, play on the page and in the open book', async () => {
     const page = await visit()
-    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('video')].map((v) => v.preload)), Array(7).fill('none'))
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('video')].map((v) => v.preload)), Array(8).fill('none'))
     assert.ok(await page.evaluate(() => performance.getEntriesByType('resource').every((r) => !r.name.endsWith('.mp4'))), 'no video is fetched before a press')
     await page.click('#video-ketuk .player button')
     await page.waitForFunction(() => document.querySelector('#video-ketuk video').currentTime > 0.2)

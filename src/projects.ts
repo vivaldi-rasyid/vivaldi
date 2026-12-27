@@ -162,5 +162,16 @@ export const adikara = {
   tech: ['Blender', 'Python', 'FFmpeg'],
 }
 
+/** My game. It is not one of the books, so it has its own panel at the end. Files: public/trailers/finalground. */
+export const game = {
+  id: 'finalground', name: 'Final Ground', demo: 'https://finalground.vercel.app',
+  line: { id: 'Game duel pedang 3D, satu lawan satu, langsung di browser.', en: 'A 3D sword duel, one on one, right in the browser.' },
+  body: {
+    id: 'Lawannya bot dengan tiga tingkat kesulitan. Ada 30 karakter, 18 arena, dan mode cerita lima chapter. Bisa dimainkan di laptop dan HP.',
+    en: 'You fight a bot with three levels of difficulty. There are 30 characters, 18 arenas and a story mode of five chapters. It runs on laptops and phones.',
+  },
+  tech: ['Three.js', 'TypeScript', 'ElevenLabs'],
+}
+
 /** The moving line of tools. */
 export const tools = ['Next.js', 'React', 'Vue', 'SvelteKit', 'Flutter', 'TypeScript', 'Python', 'Go', 'C++', 'Node.js', 'Express', 'FastAPI', 'PostgreSQL', 'MySQL', 'MongoDB', 'Docker', 'Figma', 'Blender', 'CapCut']
